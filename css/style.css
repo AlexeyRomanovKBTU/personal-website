@@ -360,6 +360,7 @@ h3 {
 }
 
 .button-text {
+  gap: 8px;
   padding-right: 0;
   padding-left: 0;
   color: var(--primary-700);
