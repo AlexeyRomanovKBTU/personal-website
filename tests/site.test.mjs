@@ -188,6 +188,20 @@ page.on('pageerror', (e) => consoleErrors.push(e.message));
   record('TC-12', 'First Tab = skip link; every <img> has non-empty alt', first.includes('skip-link') && noAlt.length === 0, first);
 }
 
+// TC-16: forms — the site deliberately has no forms or input fields; contact works through links only
+{
+  const found = [];
+  for (const p of PAGES.concat(['404.html'])) {
+    await page.goto(BASE + p);
+    const n = await page.$$eval('form, input, textarea, select', (els) => els.length);
+    if (n) found.push(`${p}: ${n}`);
+  }
+  await page.goto(BASE + 'contact.html');
+  const contactLinks = await page.$$eval('.contact-link', (as) => as.map((a) => a.hostname));
+  const ok = found.length === 0 && contactLinks.includes('www.linkedin.com') && contactLinks.includes('crimusdev.itch.io');
+  record('TC-16', 'No forms/inputs on any page (nothing to validate); contact via LinkedIn and itch.io links', ok, found.join(', '));
+}
+
 // TC-15: no JavaScript console errors on any page
 record('TC-15', 'No console errors on any page', consoleErrors.length === 0, consoleErrors.slice(0, 3).join(' | '));
 

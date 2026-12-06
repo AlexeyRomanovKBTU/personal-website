@@ -13,7 +13,7 @@ window.I18N = {
       educationTitle: "Alexey Romanov — Education",
       educationDescription: "Alexey Romanov's education and completed subjects.",
       projectsTitle: "Alexey Romanov — Projects",
-      projectsDescription: "Games, achievements, and hobbies by Alexey Romanov.",
+      projectsDescription: "Games, achievements, hobbies and extracurricular activities of Alexey Romanov.",
       contactTitle: "Alexey Romanov — Contact",
       notfoundTitle: "Alexey Romanov — Page not found",
       notfoundDescription: "The requested page was not found.",
@@ -157,8 +157,9 @@ window.I18N = {
       achievementText: "3rd place overall (and #2 for Fun Factor) in Jame Gam #38 with Purr-fect Smoke.",
       evidence: "View evidence",
       hobbiesLabel: "Outside the projects",
-      hobbiesTitle: "Hobbies",
-      hobbiesText: "Video game development and game jams."
+      hobbiesTitle: "Hobbies and extracurricular activities",
+      hobbiesText: "Hobby: making video games in Unity.",
+      extracurricularText: "Extracurricular: taking part in online game jams (such as Jame Gam #38) and publishing my games on itch.io as CrimusDev."
     },
     notFound: {
       title: "Page not found",
@@ -192,7 +193,7 @@ window.I18N = {
       educationTitle: "Алексей Романов — Образование",
       educationDescription: "Образование и изученные предметы Алексея Романова.",
       projectsTitle: "Алексей Романов — Проекты",
-      projectsDescription: "Игры, достижения и увлечения Алексея Романова.",
+      projectsDescription: "Игры, достижения, увлечения и внеучебная деятельность Алексея Романова.",
       contactTitle: "Алексей Романов — Контакты",
       notfoundTitle: "Алексей Романов — Страница не найдена",
       notfoundDescription: "Запрошенная страница не найдена.",
@@ -336,8 +337,9 @@ window.I18N = {
       achievementText: "3-е место в общем зачёте (и 2-е место за Fun Factor) на Jame Gam #38 с Purr-fect Smoke.",
       evidence: "Посмотреть подтверждение",
       hobbiesLabel: "Вне проектов",
-      hobbiesTitle: "Увлечения",
-      hobbiesText: "Разработка видеоигр и геймджемы."
+      hobbiesTitle: "Увлечения и внеучебная деятельность",
+      hobbiesText: "Увлечение: создание видеоигр на Unity.",
+      extracurricularText: "Внеучебная деятельность: участие в онлайн-геймджемах (например, Jame Gam #38) и публикация своих игр на itch.io под именем CrimusDev."
     },
     notFound: {
       title: "Страница не найдена",
@@ -371,7 +373,7 @@ window.I18N = {
       educationTitle: "Алексей Романов — Білім",
       educationDescription: "Алексей Романовтың білімі және аяқталған пәндері.",
       projectsTitle: "Алексей Романов — Жобалар",
-      projectsDescription: "Алексей Романовтың ойындары, жетістіктері және қызығушылықтары.",
+      projectsDescription: "Алексей Романовтың ойындары, жетістіктері, қызығушылықтары және сыныптан тыс іс-шаралары.",
       contactTitle: "Алексей Романов — Байланыс",
       notfoundTitle: "Алексей Романов — Бет табылмады",
       notfoundDescription: "Сұралған бет табылмады.",
@@ -515,8 +517,9 @@ window.I18N = {
       achievementText: "Purr-fect Smoke ойынымен Jame Gam #38 байқауында жалпы есепте 3-орын (Fun Factor бойынша #2).",
       evidence: "Дәлелді көру",
       hobbiesLabel: "Жобалардан тыс",
-      hobbiesTitle: "Қызығушылықтар",
-      hobbiesText: "Бейнеойын әзірлеу және геймджемдер."
+      hobbiesTitle: "Қызығушылықтар және сыныптан тыс іс-шаралар",
+      hobbiesText: "Қызығушылығым: Unity-де бейнеойындар жасау.",
+      extracurricularText: "Сыныптан тыс іс-шаралар: онлайн геймджемдерге (мысалы, Jame Gam #38) қатысу және ойындарымды CrimusDev атауымен itch.io сайтында жариялау."
     },
     notFound: {
       title: "Бет табылмады",
