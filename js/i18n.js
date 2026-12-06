@@ -175,7 +175,7 @@ window.I18N = {
       itch: "itch.io",
       privacyLabel: "Privacy",
       privacyTitle: "A deliberately simple site.",
-      privacyText: "This site has no forms, cookies, trackers, or analytics and collects no personal data. The only thing stored is your language choice in your own browser using localStorage. External links lead to LinkedIn and itch.io, which have their own privacy policies."
+      privacyText: "This site has no forms, trackers, or analytics and collects no personal data. The free hosting provider (InfinityFree) sets one technical cookie (__test) to block bots; I do not use it. The only thing the site itself stores is your language choice in your own browser (localStorage). External links lead to LinkedIn and itch.io, which have their own privacy policies."
     }
   },
   ru: {
@@ -354,7 +354,7 @@ window.I18N = {
       itch: "itch.io",
       privacyLabel: "Конфиденциальность",
       privacyTitle: "Преднамеренно простой сайт.",
-      privacyText: "На сайте нет форм, файлов cookie, трекеров и аналитики, и он не собирает персональные данные. Единственное, что сохраняется, — выбранный вами язык в вашем браузере с помощью localStorage. Внешние ссылки ведут на LinkedIn и itch.io, у которых есть собственные политики конфиденциальности."
+      privacyText: "На сайте нет форм, трекеров и аналитики, и он не собирает персональные данные. Бесплатный хостинг (InfinityFree) устанавливает один технический файл cookie (__test) для защиты от ботов; я его не использую. Сам сайт сохраняет только выбранный вами язык в вашем браузере (localStorage). Внешние ссылки ведут на LinkedIn и itch.io, у которых есть собственные политики конфиденциальности."
     }
   },
   kk: {
@@ -533,7 +533,7 @@ window.I18N = {
       itch: "itch.io",
       privacyLabel: "Құпиялылық",
       privacyTitle: "Әдейі қарапайым сайт.",
-      privacyText: "Бұл сайтта формалар, cookie файлдары, трекерлер немесе аналитика жоқ және жеке деректер жиналмайды. Тек өз браузеріңіздегі localStorage арқылы тіл таңдауыңыз сақталады. Сыртқы сілтемелер LinkedIn және itch.io сайттарына апарады, олардың жеке құпиялылық саясаттары бар."
+      privacyText: "Сайтта формалар, трекерлер немесе аналитика жоқ және жеке деректер жиналмайды. Тегін хостинг (InfinityFree) боттардан қорғау үшін бір техникалық cookie файлын (__test) орнатады; мен оны пайдаланбаймын. Сайттың өзі тек браузеріңізде (localStorage) таңдаған тіліңізді сақтайды. Сыртқы сілтемелер LinkedIn және itch.io сайттарына апарады, олардың өз құпиялылық саясаттары бар."
     }
   }
 };

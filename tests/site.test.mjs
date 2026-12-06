@@ -204,10 +204,10 @@ record('TC-15', 'No console errors on any page', consoleErrors.length === 0, con
   const thirdParty = [];
   page.on('request', (req) => { if (!req.url().startsWith(BASE) && !req.url().startsWith('data:')) thirdParty.push(req.url()); });
   for (const p of PAGES) await page.goto(BASE + p);
-  const cookies = await context.cookies();
+  const cookies = (await context.cookies()).filter((c) => c.name !== '__test'); // host's anti-bot cookie, disclosed in the privacy statement
   const html = PAGES.map((p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8')).join('');
   const leaks = /24B030265|GPA|\bgrade\b|@gmail|\+7\s?\d/i.test(html);
-  record('TC-14', 'No cookies, no third-party requests, no ID/GPA/email/phone in pages', cookies.length === 0 && thirdParty.length === 0 && !leaks, thirdParty.slice(0, 3).join(', '));
+  record('TC-14', 'No site cookies (only host __test), no third-party requests, no ID/GPA/email/phone in pages', cookies.length === 0 && thirdParty.length === 0 && !leaks, thirdParty.slice(0, 3).join(', '));
 }
 
 
