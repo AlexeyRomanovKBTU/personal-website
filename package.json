@@ -1,0 +1,19 @@
+{
+  "name": "personal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three-language (EN/RU/KK) static personal website of Alexey Romanov. No build step; dev tools only.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "serve": "node tests/serve.mjs 8080",
+    "test": "node tests/site.test.mjs",
+    "validate": "html-validate index.html education.html projects.html contact.html 404.html",
+    "zip": "zip -X site-deploy.zip index.html education.html projects.html contact.html 404.html favicon.svg .htaccess css/style.css js/i18n.js js/main.js assets/*.png"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "html-validate": "^8.24.0",
+    "playwright": "^1.50.0"
+  }
+}

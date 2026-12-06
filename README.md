@@ -22,6 +22,9 @@ assets/           photo.png, purrfect-smoke.png, jam-result.png
 favicon.svg
 .htaccess         HTTPS redirect, 404, security headers (CSP etc.)
 tests/            Playwright + axe-core checks, local server (not deployed)
+docs/             requirements, privacy, design (Mermaid sources), testing
+package.json      dev-tool commands only (serve, test, validate, zip)
+LICENSE           MIT for code; personal content all rights reserved
 ```
 
 ## How language switching works
@@ -43,17 +46,17 @@ node tests/serve.mjs 8080          # serves the site, 404.html for unknown paths
 ## Tests
 
 ```bash
-npm i playwright @axe-core/playwright html-validate
-node tests/serve.mjs 8080 &
-node tests/site.test.mjs           # 15 checks, prints PASS/FAIL
-npx html-validate *.html
+npm install                        # dev tools only, nothing is deployed
+npm run serve                      # terminal 1
+npm test                           # terminal 2: 16 checks, prints PASS/FAIL
+npm run validate                   # HTML validation
 ```
 
-Covers i18n key parity, navigation, language switching on every page, persistence and `?lang`, layouts from 320 px to 1280 px, the mobile menu, links, WCAG 2.1 AA (axe-core), keyboard use and alt text, the 404 page, privacy (no third-party requests) and console errors.
+Covers i18n key parity, navigation, language switching on every page, persistence and `?lang`, layouts from 320 px to 1280 px, the mobile menu, links, WCAG 2.1 AA (axe-core), keyboard use and alt text, the 404 page, privacy (no third-party requests), no forms/inputs, and console errors.
 
 ## Deploy (InfinityFree)
 
-1. Zip the website files (everything except `tests/`, `docs/`, `README.md`, `AGENTS.md`).
+1. `npm run zip` (or zip the website files: everything except `tests/`, `docs/`, `README.md`, `AGENTS.md`, `package.json`, `LICENSE`).
 2. Open InfinityFree → File Manager → `htdocs` → **Upload & Unzip**.
 3. Check https://alexey-romanov.free.nf in all three languages.
 
@@ -63,6 +66,10 @@ Covers i18n key parity, navigation, language switching on every page, persistenc
 - I publish no grades, student ID, phone, email or address.
 - Purr-fect Smoke uses third-party art: character sprite by 9e0 (Cute Legends Cat Heroes) and tileset by IncolGames. Both are credited on the site.
 - The host sets one technical anti-bot cookie (`__test`), and the privacy statement says so.
+
+## License
+
+Code: MIT. Personal content (texts, photo): all rights reserved. Third-party art in the Purr-fect Smoke screenshot is credited. See [LICENSE](LICENSE).
 
 ## AI use
 
