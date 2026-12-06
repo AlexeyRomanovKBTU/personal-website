@@ -1,0 +1,43 @@
+Build my personal website as a plain static site: HTML, CSS and vanilla JavaScript only. No frameworks, no build step, no CDNs, no external fonts, no forms, no login, no analytics, no cookies. It will be uploaded as-is to free shared hosting (InfinityFree), so every path must be relative.
+
+Files: index.html (home + about + future plans), education.html (education + completed subjects), projects.html (games + achievements + hobbies), contact.html (contact links + privacy statement), css/style.css, js/i18n.js, js/main.js, assets/. The attached images are assets/photo.png (my own portrait), assets/purrfect-smoke.png (screenshot of my game) and assets/jam-result.png (jam results page, evidence for the achievement).
+
+Languages: English, Russian and Kazakh (Cyrillic). Put all text in js/i18n.js as window.I18N = { en: {...}, ru: {...}, kk: {...} } and mark elements with data-i18n="key". A language selector (EN / RU / KZ) in the header of every page. On switch: replace texts, set <html lang> to en/ru/kk, update <title> and meta description, save the choice in localStorage and also accept ?lang=xx in the URL. English text is given below; translate it into Russian and Kazakh yourself, I will review the translations. All files UTF-8 with <meta charset="utf-8">.
+
+Style: restrained and readable, like karpathy.ai or mihaileric.com: one column, generous whitespace, system font stack, one accent colour, light theme with good contrast. Small, tasteful fade-in animations only, disabled under prefers-reduced-motion. Must work on mobile (from 320px) and desktop; the nav collapses into a simple menu button on small screens.
+
+Accessibility: semantic landmarks (header, nav, main, footer), a skip link, visible focus styles, aria-current on the active nav link, meaningful alt text for every image (translated), buttons that are real <button>s with aria-label, contrast at least WCAG AA.
+
+Content (English):
+- Name: Alexey Romanov
+- Intro: "Third-year Computer Systems and Software student at KBTU and aspiring game developer."
+- About: I study at Kazakh-British Technical University in Almaty and spend my free time making small games in Unity and taking part in game jams.
+- Future plans: "After graduating, I want to build a career as a game developer."
+
+Education:
+- Kazakh-British Technical University (KBTU), School of Information Technology and Engineering, 6B06102 Computer Systems and Software, 3rd year (2024 – present)
+- Humber College, Toronto (previous studies)
+- Gymnasium No. 56, Almaty (high school)
+
+Completed subjects (grouped, one short neutral description each, no grades):
+- Mathematics: Calculus 1, Calculus 2, Linear Algebra for Engineers, Discrete Structures, Statistics; Physics I
+- Programming and systems: Programming Principles I, Programming Principles II, Algorithms and Data Structures, Databases, Object-Oriented Programming and Design, Operating Systems and System Programming, Web Development, Information and Communication Technologies
+- Game development: Unity Game Engine II
+- Languages and humanities: English (B1), General Kazakh Language 1 (A1), General Kazakh Language 2 (A2), History of Kazakhstan, socio-political module, Physical Education
+- Currently studying: Computer Architecture, Differential Equations, Foundations of Electrical Engineering I, Philosophy, Software Engineering, Unreal Game Engine I
+
+Projects (published on itch.io as CrimusDev):
+- Purr-fect Smoke (https://crimusdev.itch.io/purr-fect-smoke): a game-jam puzzle game where a cat explores a dungeon together with a smoke copy of itself and can swap places with it. Credit third-party art: character sprite by 9e0 (Cute Legends Cat Heroes), tileset by IncolGames. Use assets/purrfect-smoke.png.
+- Salmon's Leg Day (https://crimusdev.itch.io/salmons-leg-day): a Unity platformer about a salmon that has legs.
+- TV Terror (https://crimusdev.itch.io/tv-terror): a Unity survival prototype set inside a TV screen with a spreading void.
+
+Achievements: "3rd place overall (and #2 for Fun Factor) in Jame Gam #38 with Purr-fect Smoke". Link the jam-result image as evidence.
+Hobbies: video game development and game jams.
+
+Contact: LinkedIn https://www.linkedin.com/in/alexey-romanov-7445b1231/ and itch.io https://crimusdev.itch.io/ (open in a new tab with rel="noopener noreferrer"). No email, phone or address on the site.
+
+Privacy statement (contact page): this site has no forms, cookies, trackers or analytics and collects no personal data; the only thing stored is your language choice in your own browser (localStorage); external links lead to LinkedIn and itch.io, which have their own privacy policies.
+
+Footer on every page: © 2026 Alexey Romanov, plus the language selector state.
+
+Do not invent any facts, numbers, awards, testimonials or links beyond what is written here. When finished, list every file you created and explain in a few sentences how the language switch works.
