@@ -3,8 +3,6 @@ window.I18N = {
     siteName: "Alexey Romanov",
     skipToContent: "Skip to content",
     menu: "Menu",
-    menuOpen: "Open navigation menu",
-    menuClose: "Close navigation menu",
     primaryNavigation: "Primary navigation",
     languageSelector: "Language selector",
     footerCopyright: "© 2026 Alexey Romanov",
@@ -17,6 +15,8 @@ window.I18N = {
       projectsTitle: "Alexey Romanov — Projects",
       projectsDescription: "Games, achievements, and hobbies by Alexey Romanov.",
       contactTitle: "Alexey Romanov — Contact",
+      notfoundTitle: "Alexey Romanov — Page not found",
+      notfoundDescription: "The requested page was not found.",
       contactDescription: "Contact links and privacy statement for Alexey Romanov."
     },
     nav: {
@@ -35,15 +35,15 @@ window.I18N = {
       eyebrow: "Computer systems & software / Almaty",
       intro: "Third-year Computer Systems and Software student at KBTU and aspiring game developer.",
       viewProjects: "View projects",
-      moreAbout: "More about me ↓",
+      moreAbout: "More about me",
       aboutLabel: "About",
       aboutTitle: "Studying at KBTU, making games in Unity.",
       aboutText: "I study at Kazakh-British Technical University in Almaty and spend my free time making small games in Unity and taking part in game jams.",
-      educationLink: "Read about my education ↗",
+      educationLink: "Read about my education",
       plansLabel: "Future plans",
       plansTitle: "A career in game development.",
       plansText: "After graduating, I want to build a career as a game developer.",
-      projectsLink: "See what I have built ↗"
+      projectsLink: "See what I have built"
     },
     education: {
       eyebrow: "Education",
@@ -75,38 +75,59 @@ window.I18N = {
         title: "Mathematics and physics",
         description: "Mathematical and scientific foundations.",
         calculus1: "Calculus 1",
+        calculus1Desc: "Limits, derivatives and integrals of functions of one variable.",
         calculus2: "Calculus 2",
+        calculus2Desc: "Integration techniques, series and functions of several variables.",
         linearAlgebra: "Linear Algebra for Engineers",
+        linearAlgebraDesc: "Matrices, vector spaces and systems of linear equations.",
         discrete: "Discrete Structures",
+        discreteDesc: "Logic, sets, combinatorics and graphs.",
         statistics: "Statistics",
-        physics: "Physics I"
+        statisticsDesc: "Probability, distributions and data analysis.",
+        physics: "Physics I",
+        physicsDesc: "Mechanics and the basics of classical physics."
       },
       programming: {
         title: "Programming and systems",
         description: "Core software and systems practice.",
         principles1: "Programming Principles I",
+        principles1Desc: "First programming course: variables, conditions, loops and functions.",
         principles2: "Programming Principles II",
+        principles2Desc: "Continuation: larger programs and small projects.",
         algorithms: "Algorithms and Data Structures",
+        algorithmsDesc: "Sorting, searching, trees, graphs and complexity.",
         databases: "Databases",
+        databasesDesc: "Relational data modelling and SQL.",
         oop: "Object-Oriented Programming and Design",
+        oopDesc: "Classes, inheritance and design patterns.",
         operatingSystems: "Operating Systems and System Programming",
+        operatingSystemsDesc: "Processes, memory, files and concurrency.",
         web: "Web Development",
-        ict: "Information and Communication Technologies"
+        webDesc: "Building web pages and web applications.",
+        ict: "Information and Communication Technologies",
+        ictDesc: "Computer basics, networks and digital tools."
       },
       game: {
         title: "Game development",
         description: "Hands-on work with a game engine.",
-        unity: "Unity Game Engine II"
+        unity: "Unity Game Engine II",
+        unityDesc: "Making games in the Unity engine with C#."
       },
       humanities: {
         title: "Languages and humanities",
         description: "Communication, context, and wellbeing.",
         english: "English (B1)",
+        englishDesc: "English for study at B1 level.",
         kazakh1: "General Kazakh Language 1 (A1)",
+        kazakh1Desc: "Kazakh language at A1 level.",
         kazakh2: "General Kazakh Language 2 (A2)",
+        kazakh2Desc: "Kazakh language at A2 level.",
         history: "History of Kazakhstan",
+        historyDesc: "History of Kazakhstan from ancient times to today.",
         socioPolitical: "Socio-political module",
-        pe: "Physical Education"
+        socioPoliticalDesc: "Sociology, political science and related social sciences.",
+        pe: "Physical Education",
+        peDesc: "Regular sport and physical training."
       }
     },
     projects: {
@@ -114,7 +135,7 @@ window.I18N = {
       title: "Small games, made to be played.",
       intro: "Published on itch.io as CrimusDev.",
       gamesTitle: "Games",
-      viewOnItch: "View on itch.io ↗",
+      viewOnItch: "View on itch.io",
       purrfect: {
         meta: "Game jam puzzle game",
         title: "Purr-fect Smoke",
@@ -139,6 +160,11 @@ window.I18N = {
       hobbiesTitle: "Hobbies",
       hobbiesText: "Video game development and game jams."
     },
+    notFound: {
+      title: "Page not found",
+      text: "This page does not exist or has moved.",
+      home: "Back to the home page"
+    },
     contact: {
       eyebrow: "Contact",
       title: "Find me around the web.",
@@ -156,8 +182,6 @@ window.I18N = {
     siteName: "Алексей Романов",
     skipToContent: "Перейти к содержимому",
     menu: "Меню",
-    menuOpen: "Открыть меню навигации",
-    menuClose: "Закрыть меню навигации",
     primaryNavigation: "Основная навигация",
     languageSelector: "Выбор языка",
     footerCopyright: "© 2026 Алексей Романов",
@@ -170,6 +194,8 @@ window.I18N = {
       projectsTitle: "Алексей Романов — Проекты",
       projectsDescription: "Игры, достижения и увлечения Алексея Романова.",
       contactTitle: "Алексей Романов — Контакты",
+      notfoundTitle: "Алексей Романов — Страница не найдена",
+      notfoundDescription: "Запрошенная страница не найдена.",
       contactDescription: "Контактные ссылки и заявление о конфиденциальности Алексея Романова."
     },
     nav: {
@@ -188,15 +214,15 @@ window.I18N = {
       eyebrow: "Компьютерные системы и ПО / Алматы",
       intro: "Студент третьего курса компьютерных систем и программного обеспечения в KBTU и начинающий разработчик игр.",
       viewProjects: "Посмотреть проекты",
-      moreAbout: "Узнать обо мне больше ↓",
+      moreAbout: "Узнать обо мне больше",
       aboutLabel: "Обо мне",
       aboutTitle: "Учусь в KBTU и делаю игры на Unity.",
       aboutText: "Я учусь в Казахстанско-Британском техническом университете в Алматы, а в свободное время создаю небольшие игры на Unity и участвую в геймджемах.",
-      educationLink: "Об образовании ↗",
+      educationLink: "Об образовании",
       plansLabel: "Планы",
       plansTitle: "Карьера в разработке игр.",
       plansText: "После выпуска я хочу построить карьеру разработчика игр.",
-      projectsLink: "Посмотреть мои работы ↗"
+      projectsLink: "Посмотреть мои работы"
     },
     education: {
       eyebrow: "Образование",
@@ -228,38 +254,59 @@ window.I18N = {
         title: "Математика и физика",
         description: "Математическая и естественно-научная база.",
         calculus1: "Математический анализ 1",
+        calculus1Desc: "Пределы, производные и интегралы функций одной переменной.",
         calculus2: "Математический анализ 2",
+        calculus2Desc: "Методы интегрирования, ряды и функции нескольких переменных.",
         linearAlgebra: "Линейная алгебра для инженеров",
+        linearAlgebraDesc: "Матрицы, векторные пространства и системы линейных уравнений.",
         discrete: "Дискретные структуры",
+        discreteDesc: "Логика, множества, комбинаторика и графы.",
         statistics: "Статистика",
-        physics: "Физика I"
+        statisticsDesc: "Вероятность, распределения и анализ данных.",
+        physics: "Физика I",
+        physicsDesc: "Механика и основы классической физики."
       },
       programming: {
         title: "Программирование и системы",
         description: "Основы разработки программного обеспечения и систем.",
         principles1: "Принципы программирования I",
+        principles1Desc: "Первый курс программирования: переменные, условия, циклы и функции.",
         principles2: "Принципы программирования II",
+        principles2Desc: "Продолжение курса: более крупные программы и небольшие проекты.",
         algorithms: "Алгоритмы и структуры данных",
+        algorithmsDesc: "Сортировка, поиск, деревья, графы и сложность алгоритмов.",
         databases: "Базы данных",
+        databasesDesc: "Реляционное моделирование данных и SQL.",
         oop: "Объектно-ориентированное программирование и проектирование",
+        oopDesc: "Классы, наследование и шаблоны проектирования.",
         operatingSystems: "Операционные системы и системное программирование",
+        operatingSystemsDesc: "Процессы, память, файлы и параллелизм.",
         web: "Веб-разработка",
-        ict: "Информационно-коммуникационные технологии"
+        webDesc: "Создание веб-страниц и веб-приложений.",
+        ict: "Информационно-коммуникационные технологии",
+        ictDesc: "Основы компьютеров, сетей и цифровых инструментов."
       },
       game: {
         title: "Разработка игр",
         description: "Практическая работа с игровым движком.",
-        unity: "Игровой движок Unity II"
+        unity: "Игровой движок Unity II",
+        unityDesc: "Создание игр на движке Unity с C#."
       },
       humanities: {
         title: "Языки и гуманитарные дисциплины",
         description: "Коммуникация, контекст и физическое развитие.",
         english: "Английский язык (B1)",
+        englishDesc: "Английский язык для учёбы на уровне B1.",
         kazakh1: "Общий казахский язык 1 (A1)",
+        kazakh1Desc: "Казахский язык на уровне A1.",
         kazakh2: "Общий казахский язык 2 (A2)",
+        kazakh2Desc: "Казахский язык на уровне A2.",
         history: "История Казахстана",
+        historyDesc: "История Казахстана с древности до наших дней.",
         socioPolitical: "Социально-политический модуль",
-        pe: "Физическая культура"
+        socioPoliticalDesc: "Социология, политология и смежные общественные науки.",
+        pe: "Физическая культура",
+        peDesc: "Регулярные занятия спортом и физическая подготовка."
       }
     },
     projects: {
@@ -267,7 +314,7 @@ window.I18N = {
       title: "Небольшие игры, в которые можно играть.",
       intro: "Опубликованы на itch.io под именем CrimusDev.",
       gamesTitle: "Игры",
-      viewOnItch: "Открыть на itch.io ↗",
+      viewOnItch: "Открыть на itch.io",
       purrfect: {
         meta: "Геймджемная головоломка",
         title: "Purr-fect Smoke",
@@ -292,6 +339,11 @@ window.I18N = {
       hobbiesTitle: "Увлечения",
       hobbiesText: "Разработка видеоигр и геймджемы."
     },
+    notFound: {
+      title: "Страница не найдена",
+      text: "Такой страницы нет или она была перемещена.",
+      home: "Вернуться на главную"
+    },
     contact: {
       eyebrow: "Контакты",
       title: "Найдите меня в интернете.",
@@ -309,8 +361,6 @@ window.I18N = {
     siteName: "Алексей Романов",
     skipToContent: "Мазмұнға өту",
     menu: "Мәзір",
-    menuOpen: "Навигация мәзірін ашу",
-    menuClose: "Навигация мәзірін жабу",
     primaryNavigation: "Негізгі навигация",
     languageSelector: "Тілді таңдау",
     footerCopyright: "© 2026 Алексей Романов",
@@ -323,6 +373,8 @@ window.I18N = {
       projectsTitle: "Алексей Романов — Жобалар",
       projectsDescription: "Алексей Романовтың ойындары, жетістіктері және қызығушылықтары.",
       contactTitle: "Алексей Романов — Байланыс",
+      notfoundTitle: "Алексей Романов — Бет табылмады",
+      notfoundDescription: "Сұралған бет табылмады.",
       contactDescription: "Алексей Романовтың байланыс сілтемелері және құпиялылық мәлімдемесі."
     },
     nav: {
@@ -341,15 +393,15 @@ window.I18N = {
       eyebrow: "Компьютерлік жүйелер және БЖ / Алматы",
       intro: "KBTU-да компьютерлік жүйелер және бағдарламалық жасақтама мамандығының үшінші курс студентімін, ойын әзірлеушісі болуға ұмтылып жүрмін.",
       viewProjects: "Жобаларды көру",
-      moreAbout: "Өзім туралы толығырақ ↓",
+      moreAbout: "Өзім туралы толығырақ",
       aboutLabel: "Мен туралы",
       aboutTitle: "KBTU-да оқимын, Unity-де ойындар жасаймын.",
       aboutText: "Мен Алматыдағы Қазақстан-Британ техникалық университетінде оқимын. Бос уақытымда Unity-де шағын ойындар жасап, геймджемдерге қатысамын.",
-      educationLink: "Білімім туралы оқу ↗",
+      educationLink: "Білімім туралы оқу",
       plansLabel: "Болашақ жоспарлар",
       plansTitle: "Ойын әзірлеудегі мансап.",
       plansText: "Оқуды аяқтағаннан кейін ойын әзірлеушісі ретінде мансап құрғым келеді.",
-      projectsLink: "Жасағандарымды көру ↗"
+      projectsLink: "Жасағандарымды көру"
     },
     education: {
       eyebrow: "Білім",
@@ -381,38 +433,59 @@ window.I18N = {
         title: "Математика және физика",
         description: "Математикалық және жаратылыстану негіздері.",
         calculus1: "Математикалық талдау 1",
+        calculus1Desc: "Бір айнымалы функцияның шектері, туындылары және интегралдары.",
         calculus2: "Математикалық талдау 2",
+        calculus2Desc: "Интегралдау әдістері, қатарлар және көп айнымалы функциялар.",
         linearAlgebra: "Инженерлерге арналған сызықтық алгебра",
+        linearAlgebraDesc: "Матрицалар, векторлық кеңістіктер және сызықтық теңдеулер жүйелері.",
         discrete: "Дискретті құрылымдар",
+        discreteDesc: "Логика, жиындар, комбинаторика және графтар.",
         statistics: "Статистика",
-        physics: "Физика I"
+        statisticsDesc: "Ықтималдық, үлестірімдер және деректерді талдау.",
+        physics: "Физика I",
+        physicsDesc: "Механика және классикалық физика негіздері."
       },
       programming: {
         title: "Бағдарламалау және жүйелер",
         description: "Бағдарламалық жасақтама мен жүйелердің негізгі тәжірибесі.",
         principles1: "Бағдарламалау қағидалары I",
+        principles1Desc: "Бағдарламалаудың алғашқы курсы: айнымалылар, шарттар, циклдер және функциялар.",
         principles2: "Бағдарламалау қағидалары II",
+        principles2Desc: "Курстың жалғасы: үлкенірек бағдарламалар және шағын жобалар.",
         algorithms: "Алгоритмдер және деректер құрылымдары",
+        algorithmsDesc: "Сұрыптау, іздеу, ағаштар, графтар және алгоритм күрделілігі.",
         databases: "Деректер қоры",
+        databasesDesc: "Реляциялық деректерді модельдеу және SQL.",
         oop: "Объектіге бағытталған бағдарламалау және жобалау",
+        oopDesc: "Кластар, мұрагерлік және жобалау үлгілері.",
         operatingSystems: "Операциялық жүйелер және жүйелік бағдарламалау",
+        operatingSystemsDesc: "Процестер, жады, файлдар және параллельділік.",
         web: "Веб-әзірлеу",
-        ict: "Ақпараттық-коммуникациялық технологиялар"
+        webDesc: "Веб-беттер мен веб-қосымшалар жасау.",
+        ict: "Ақпараттық-коммуникациялық технологиялар",
+        ictDesc: "Компьютер, желі және цифрлық құралдар негіздері."
       },
       game: {
         title: "Ойын әзірлеу",
         description: "Ойын қозғалтқышымен тәжірибелік жұмыс.",
-        unity: "Unity ойын қозғалтқышы II"
+        unity: "Unity ойын қозғалтқышы II",
+        unityDesc: "Unity қозғалтқышында C# арқылы ойындар жасау."
       },
       humanities: {
         title: "Тілдер және гуманитарлық пәндер",
         description: "Қарым-қатынас, контекст және денсаулық.",
         english: "Ағылшын тілі (B1)",
+        englishDesc: "B1 деңгейіндегі оқуға арналған ағылшын тілі.",
         kazakh1: "Жалпы қазақ тілі 1 (A1)",
+        kazakh1Desc: "A1 деңгейіндегі қазақ тілі.",
         kazakh2: "Жалпы қазақ тілі 2 (A2)",
+        kazakh2Desc: "A2 деңгейіндегі қазақ тілі.",
         history: "Қазақстан тарихы",
+        historyDesc: "Ежелгі дәуірден бүгінге дейінгі Қазақстан тарихы.",
         socioPolitical: "Әлеуметтік-саяси модуль",
-        pe: "Дене шынықтыру"
+        socioPoliticalDesc: "Әлеуметтану, саясаттану және оларға жақын қоғамдық ғылымдар.",
+        pe: "Дене шынықтыру",
+        peDesc: "Тұрақты спорт және дене дайындығы."
       }
     },
     projects: {
@@ -420,7 +493,7 @@ window.I18N = {
       title: "Ойналуға арналған шағын ойындар.",
       intro: "CrimusDev атауымен itch.io сайтында жарияланған.",
       gamesTitle: "Ойындар",
-      viewOnItch: "itch.io сайтында көру ↗",
+      viewOnItch: "itch.io сайтында көру",
       purrfect: {
         meta: "Геймджемге арналған басқатырғыш ойын",
         title: "Purr-fect Smoke",
@@ -444,6 +517,11 @@ window.I18N = {
       hobbiesLabel: "Жобалардан тыс",
       hobbiesTitle: "Қызығушылықтар",
       hobbiesText: "Бейнеойын әзірлеу және геймджемдер."
+    },
+    notFound: {
+      title: "Бет табылмады",
+      text: "Мұндай бет жоқ немесе басқа жерге көшірілген.",
+      home: "Басты бетке оралу"
     },
     contact: {
       eyebrow: "Байланыс",

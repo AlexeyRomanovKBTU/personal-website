@@ -18,7 +18,7 @@
   --neutral-950: #1b2528;
   --neutral-800: #2e3d40;
   --neutral-700: #566467;
-  --neutral-500: #7d898b;
+  --neutral-500: #5f6c6f;
   --neutral-300: #d8dfdf;
   --neutral-200: #e7eceb;
   --neutral-100: #f4f7f5;
@@ -69,7 +69,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-500);
+  outline: 3px solid var(--accent-700);
   outline-offset: 4px;
 }
 
@@ -633,7 +633,7 @@ h3 {
 }
 
 .project-number {
-  color: var(--primary-500);
+  color: var(--primary-700);
   font-size: 1rem;
   font-weight: 750;
   letter-spacing: 0.1em;
@@ -961,4 +961,27 @@ h3 {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Per-subject descriptions */
+.subject-card ul {
+  gap: 14px;
+}
+
+.subject-name {
+  display: block;
+  color: var(--neutral-800);
+  font-weight: 600;
+}
+
+.subject-note {
+  display: block;
+  color: var(--neutral-500);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* 404 page */
+.not-found {
+  min-height: 50vh;
 }

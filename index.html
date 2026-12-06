@@ -1,21 +1,22 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Alexey Romanov — Computer Systems and Software student and aspiring game developer.">
     <title>Alexey Romanov — Home</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body data-page="home">
     <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="index.html" data-i18n-attr="aria-label:siteName">
+        <a class="brand" href="index.html">
           <span class="brand-mark" aria-hidden="true">AR</span>
           <span data-i18n="siteName">Alexey Romanov</span>
         </a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menuOpen">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
           <span data-i18n="menu">Menu</span>
         </button>
@@ -28,9 +29,9 @@
             <a href="contact.html" data-nav="contact" data-i18n="nav.contact">Contact</a>
           </div>
           <div class="language-switcher" role="group" aria-label="Language" data-i18n-attr="aria-label:languageSelector">
-            <button type="button" data-lang="en" aria-pressed="false">EN</button>
-            <button type="button" data-lang="ru" aria-pressed="false">RU</button>
-            <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN<span class="visually-hidden" lang="en"> — English</span></button>
+            <button type="button" data-lang="ru" aria-pressed="false">RU<span class="visually-hidden" lang="ru"> — Русский</span></button>
+            <button type="button" data-lang="kk" aria-pressed="false">KZ<span class="visually-hidden" lang="kk"> — Қазақша</span></button>
           </div>
         </nav>
       </div>
@@ -44,7 +45,7 @@
           <p class="hero-intro" data-i18n="home.intro">Third-year Computer Systems and Software student at KBTU and aspiring game developer.</p>
           <div class="button-row">
             <a class="button button-primary" href="projects.html" data-i18n="home.viewProjects">View projects</a>
-            <a class="button button-text" href="#about" data-i18n="home.moreAbout">More about me <span aria-hidden="true">↓</span></a>
+            <a class="button button-text" href="#about"><span data-i18n="home.moreAbout">More about me</span> <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="hero-portrait" data-reveal>
@@ -60,7 +61,7 @@
           </div>
           <div class="section-body" data-reveal>
             <p data-i18n="home.aboutText">I study at Kazakh-British Technical University in Almaty and spend my free time making small games in Unity and taking part in game jams.</p>
-            <a class="inline-link" href="education.html" data-i18n="home.educationLink">Read about my education <span aria-hidden="true">↗</span></a>
+            <a class="inline-link" href="education.html"><span data-i18n="home.educationLink">Read about my education</span> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -73,7 +74,7 @@
           </div>
           <div>
             <p data-i18n="home.plansText">After graduating, I want to build a career as a game developer.</p>
-            <a class="inline-link" href="projects.html" data-i18n="home.projectsLink">See what I have built <span aria-hidden="true">↗</span></a>
+            <a class="inline-link" href="projects.html"><span data-i18n="home.projectsLink">See what I have built</span> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>

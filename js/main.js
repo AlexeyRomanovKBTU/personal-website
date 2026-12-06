@@ -1,8 +1,18 @@
 (() => {
   const supportedLanguages = ['en', 'ru', 'kk'];
   const page = document.body.dataset.page || 'home';
-  const translations = window.I18N;
+  const translations = window.I18N || {};
   const languageStorageKey = 'language';
+
+  // localStorage can throw (blocked storage, some private modes); never let it stop the page.
+  const storage = {
+    get(key) {
+      try { return window.localStorage.getItem(key); } catch { return null; }
+    },
+    set(key, value) {
+      try { window.localStorage.setItem(key, value); } catch { /* language just won't be remembered */ }
+    }
+  };
 
   function getValue(object, path) {
     return path.split('.').reduce((value, key) => value && value[key], object);
@@ -16,16 +26,15 @@
   function getInitialLanguage() {
     const urlLanguage = getLanguageFromUrl();
     if (urlLanguage) return urlLanguage;
-    const savedLanguage = window.localStorage.getItem(languageStorageKey);
+    const savedLanguage = storage.get(languageStorageKey);
     return supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en';
   }
 
-  function setAttributeTranslations(language) {
+  function setAttributeTranslations(dictionary) {
     document.querySelectorAll('[data-i18n-attr]').forEach((element) => {
-      const attributes = element.dataset.i18nAttr.split(',');
-      attributes.forEach((attribute) => {
+      element.dataset.i18nAttr.split(',').forEach((attribute) => {
         const [name, key] = attribute.split(':');
-        const translation = getValue(translations[language], key);
+        const translation = getValue(dictionary, key);
         if (translation) element.setAttribute(name, translation);
       });
     });
@@ -33,23 +42,22 @@
 
   function renderLanguage(language) {
     const dictionary = translations[language];
+    if (!dictionary) return;
     document.documentElement.lang = language;
     document.querySelectorAll('[data-i18n]').forEach((element) => {
       const translation = getValue(dictionary, element.dataset.i18n);
       if (translation) element.textContent = translation;
     });
-    setAttributeTranslations(language);
-    const menuButton = document.querySelector('#menu-toggle');
-    if (menuButton && menuButton.getAttribute('aria-expanded') === 'true') {
-      menuButton.setAttribute('aria-label', dictionary.menuClose);
-    }
-    document.title = dictionary.meta[`${page}Title`];
-    document.querySelector('meta[name="description"]').setAttribute('content', dictionary.meta[`${page}Description`]);
+    setAttributeTranslations(dictionary);
+    const title = dictionary.meta && dictionary.meta[`${page}Title`];
+    const description = dictionary.meta && dictionary.meta[`${page}Description`];
+    if (title) document.title = title;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta && description) meta.setAttribute('content', description);
     document.querySelectorAll('[data-lang]').forEach((button) => {
-      const selected = button.dataset.lang === language;
-      button.setAttribute('aria-pressed', String(selected));
+      button.setAttribute('aria-pressed', String(button.dataset.lang === language));
     });
-    window.localStorage.setItem(languageStorageKey, language);
+    storage.set(languageStorageKey, language);
   }
 
   function selectLanguage(language) {
@@ -57,7 +65,6 @@
     const url = new URL(window.location.href);
     url.searchParams.set('lang', language);
     window.history.replaceState({}, '', url);
-    currentLanguage = language;
     renderLanguage(language);
   }
 
@@ -75,23 +82,22 @@
     const navigation = document.querySelector('#site-nav');
     if (!menuButton || !navigation) return;
 
-    menuButton.addEventListener('click', () => {
-      const isOpen = navigation.classList.toggle('is-open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? translations[currentLanguage].menuClose : translations[currentLanguage].menuOpen);
-    });
+    const setOpen = (open) => {
+      navigation.classList.toggle('is-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    };
 
-    navigation.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navigation.classList.remove('is-open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', translations[currentLanguage].menuOpen);
-      });
+    menuButton.addEventListener('click', () => setOpen(!navigation.classList.contains('is-open')));
+    navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navigation.classList.contains('is-open')) {
+        setOpen(false);
+        menuButton.focus();
+      }
     });
   }
 
-  let currentLanguage = getInitialLanguage();
   setupLanguageSelector();
   setupNavigation();
-  renderLanguage(currentLanguage);
+  renderLanguage(getInitialLanguage());
 })();
