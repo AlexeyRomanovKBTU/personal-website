@@ -1,103 +1,193 @@
 (() => {
-  const supportedLanguages = ['en', 'ru', 'kk'];
-  const page = document.body.dataset.page || 'home';
-  const translations = window.I18N || {};
-  const languageStorageKey = 'language';
+  const SUPPORTED_LANGUAGES = ['en', 'ru', 'kk'];
+  const PAGE = document.body.dataset.page || 'home';
+  const TRANSLATIONS = window.I18N || {};
+  const LANGUAGE_STORAGE_KEY = 'language';
 
-  // localStorage can throw (blocked storage, some private modes); never let it stop the page.
-  const storage = {
-    get(key) {
-      try { return window.localStorage.getItem(key); } catch { return null; }
-    },
-    set(key, value) {
-      try { window.localStorage.setItem(key, value); } catch { /* language just won't be remembered */ }
-    }
-  };
+  function createSafeStorage() {
+    return {
+      get(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch {
+          return null;
+        }
+      },
 
-  function getValue(object, path) {
-    return path.split('.').reduce((value, key) => value && value[key], object);
+      set(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch {
+          // The language still works for the current page.
+        }
+      }
+    };
   }
 
-  function getLanguageFromUrl() {
-    const language = new URLSearchParams(window.location.search).get('lang');
-    return supportedLanguages.includes(language) ? language : null;
+  const storage = createSafeStorage();
+
+  function getValue(object, path) {
+    return path
+      .split('.')
+      .reduce((value, key) => value && value[key], object);
+  }
+
+  function getLanguageFromSearch(search) {
+    const language = new URLSearchParams(search).get('lang');
+
+    return SUPPORTED_LANGUAGES.includes(language)
+      ? language
+      : null;
   }
 
   function getInitialLanguage() {
-    const urlLanguage = getLanguageFromUrl();
-    if (urlLanguage) return urlLanguage;
-    const savedLanguage = storage.get(languageStorageKey);
-    return supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en';
+    const urlLanguage = getLanguageFromSearch(window.location.search);
+
+    if (urlLanguage) {
+      return urlLanguage;
+    }
+
+    const savedLanguage = storage.get(LANGUAGE_STORAGE_KEY);
+
+    return SUPPORTED_LANGUAGES.includes(savedLanguage)
+      ? savedLanguage
+      : 'en';
   }
 
-  function setAttributeTranslations(dictionary) {
+  function applyTextTranslations(dictionary) {
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const translation = getValue(dictionary, element.dataset.i18n);
+
+      if (translation) {
+        element.textContent = translation;
+      }
+    });
+  }
+
+  function applyAttributeTranslations(dictionary) {
     document.querySelectorAll('[data-i18n-attr]').forEach((element) => {
-      element.dataset.i18nAttr.split(',').forEach((attribute) => {
-        const [name, key] = attribute.split(':');
-        const translation = getValue(dictionary, key);
-        if (translation) element.setAttribute(name, translation);
-      });
+      element.dataset.i18nAttr
+        .split(',')
+        .forEach((attribute) => {
+          const [name, key] = attribute.split(':');
+          const translation = getValue(dictionary, key);
+
+          if (translation) {
+            element.setAttribute(name, translation);
+          }
+        });
+    });
+  }
+
+  function updatePageMetadata(dictionary) {
+    const title = dictionary.meta && dictionary.meta[`${PAGE}Title`];
+    const description =
+      dictionary.meta && dictionary.meta[`${PAGE}Description`];
+
+    if (title) {
+      document.title = title;
+    }
+
+    const metaDescription = document.querySelector(
+      'meta[name="description"]'
+    );
+
+    if (metaDescription && description) {
+      metaDescription.setAttribute('content', description);
+    }
+  }
+
+  function updateLanguageButtons(language) {
+    document.querySelectorAll('[data-lang]').forEach((button) => {
+      const isSelected = button.dataset.lang === language;
+
+      button.setAttribute('aria-pressed', String(isSelected));
     });
   }
 
   function renderLanguage(language) {
-    const dictionary = translations[language];
-    if (!dictionary) return;
+    const dictionary = TRANSLATIONS[language];
+
+    if (!dictionary) {
+      return;
+    }
+
     document.documentElement.lang = language;
-    document.querySelectorAll('[data-i18n]').forEach((element) => {
-      const translation = getValue(dictionary, element.dataset.i18n);
-      if (translation) element.textContent = translation;
-    });
-    setAttributeTranslations(dictionary);
-    const title = dictionary.meta && dictionary.meta[`${page}Title`];
-    const description = dictionary.meta && dictionary.meta[`${page}Description`];
-    if (title) document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta && description) meta.setAttribute('content', description);
-    document.querySelectorAll('[data-lang]').forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.lang === language));
-    });
-    storage.set(languageStorageKey, language);
+    applyTextTranslations(dictionary);
+    applyAttributeTranslations(dictionary);
+    updatePageMetadata(dictionary);
+    updateLanguageButtons(language);
+    storage.set(LANGUAGE_STORAGE_KEY, language);
   }
 
   function selectLanguage(language) {
-    if (!supportedLanguages.includes(language)) return;
+    if (!SUPPORTED_LANGUAGES.includes(language)) {
+      return;
+    }
+
     const url = new URL(window.location.href);
     url.searchParams.set('lang', language);
+
     window.history.replaceState({}, '', url);
     renderLanguage(language);
   }
 
   function setupLanguageSelector() {
     document.querySelectorAll('[data-lang]').forEach((button) => {
-      button.addEventListener('click', () => selectLanguage(button.dataset.lang));
+      button.addEventListener('click', () => {
+        selectLanguage(button.dataset.lang);
+      });
     });
   }
 
   function setupNavigation() {
-    const currentLink = document.querySelector(`[data-nav="${page}"]`);
-    if (currentLink) currentLink.setAttribute('aria-current', 'page');
+    const currentLink = document.querySelector(`[data-nav="${PAGE}"]`);
+
+    if (currentLink) {
+      currentLink.setAttribute('aria-current', 'page');
+    }
 
     const menuButton = document.querySelector('#menu-toggle');
     const navigation = document.querySelector('#site-nav');
-    if (!menuButton || !navigation) return;
 
-    const setOpen = (open) => {
-      navigation.classList.toggle('is-open', open);
-      menuButton.setAttribute('aria-expanded', String(open));
-    };
+    if (!menuButton || !navigation) {
+      return;
+    }
 
-    menuButton.addEventListener('click', () => setOpen(!navigation.classList.contains('is-open')));
-    navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    function setMenuOpen(isOpen) {
+      navigation.classList.toggle('is-open', isOpen);
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function closeMenu() {
+      setMenuOpen(false);
+    }
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = navigation.classList.contains('is-open');
+      setMenuOpen(!isOpen);
+    });
+
+    navigation.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && navigation.classList.contains('is-open')) {
-        setOpen(false);
+      if (
+        event.key === 'Escape' &&
+        navigation.classList.contains('is-open')
+      ) {
+        closeMenu();
         menuButton.focus();
       }
     });
   }
 
-  setupLanguageSelector();
-  setupNavigation();
-  renderLanguage(getInitialLanguage());
+  function initialize() {
+    setupLanguageSelector();
+    setupNavigation();
+    renderLanguage(getInitialLanguage());
+  }
+
+  initialize();
 })();
