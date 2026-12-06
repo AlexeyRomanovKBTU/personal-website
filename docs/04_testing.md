@@ -23,7 +23,7 @@
 | NFR-05 Security / HTTPS | L-01, L-03, security review | Pass |
 | NFR-06 Static, relative paths | TC-10, L-01 | Pass |
 | NFR-07 i18n complete and reviewed | TC-01, TC-07, owner review | Pass |
-| NFR-08 Browsers | Chromium (auto), Chrome (live), M-06 | Pass |
+| NFR-08 Browsers | Chromium (auto), Chrome desktop (live), Chrome on Android (M-02, M-06) | Pass |
 | NFR-09 Usability | TC-03, TC-04 (same page after switch), M-02 | Pass |
 | NFR-10 Maintainability | TC-01 key parity, `npm test`, README/AGENTS, refactor `fdfae5d` with 16/16 | Pass |
 
@@ -48,7 +48,7 @@
 | TC-15 | Errors | No console errors | **Fail** (favicon 404) | Pass |
 | TC-16 | Forms | No form/input elements on any page; contact via links | (added later; passes on v1 too) | Pass |
 
-**Result:** 11/15 on Bolt's version → **16/16** on v1.0.0. html-validate: 4 errors → 0. Browser compatibility: Chromium (automated), Chrome desktop (live) and the manual test on another device (M-06).
+**Result:** 11/15 on Bolt's version → **16/16** on v1.0.0. html-validate: 4 errors → 0. Browser compatibility: Chromium (automated), Chrome desktop (live) and Chrome on an Android phone (POCO F9 Ultra, M-02/M-06).
 
 ## Deployed-site tests (https://alexey-romanov.free.nf)
 
@@ -64,11 +64,14 @@
 | ID | Steps | Tester | Result |
 |---|---|---|---|
 | M-01 | Compare every fact on the site with the content inventory | Alexey | Pass, after removing 3 invented headings |
-| M-02 | Phone: open the menu, visit every page, switch KZ → RU | Yerektus | MANUAL_M02 |
-| M-03 | Open the 3 game links, the evidence image, LinkedIn and itch.io | Yerektus | MANUAL_M03 |
-| M-04 | Contact: privacy statement present, no email or phone | Yerektus | MANUAL_M04 |
+| M-02 | Phone: open the menu, visit every page, switch KZ → RU, open another page | Yerdos Yerentalov (POCO F9 Ultra, Chrome) | Pass: everything opens; all text changes and the language stays across pages |
+| M-03 | Open the 3 game links, the jam result image, LinkedIn and itch.io | Yerdos Yerentalov | Pass: all links open; jam result visible and opens |
+| M-04 | Contact: privacy statement present, no email or phone | Yerdos Yerentalov | Pass: LinkedIn and itch.io open; no email or phone shown |
 | M-05 | Keyboard only (Tab / Enter / Escape) on Home and Contact | Alexey | Pass |
-| M-06 | Second browser / device; `/abc` shows the 404 page | Yerektus | MANUAL_M06 |
+| M-06 | Wrong address (`/abc`) shows the 404 page; overall look on a phone | Yerdos Yerentalov (POCO F9 Ultra, Chrome) | Pass: "Page not found" shown; "everything looks fine" |
+| M-07 | Independent walkthrough of the live site | Dauitkhan Seitzhapar | Pass: "everything works well" |
+
+**Defects found in manual testing:** none. Both testers used the live HTTPS site. Defects found earlier by the automated and live checks (contrast, menu label, 404, favicon, arrow spacing, the cookie statement) were already fixed before manual testing.
 
 ## Security review
 

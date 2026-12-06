@@ -21,7 +21,7 @@ Text items exist in **all three languages** (EN/RU/KK). Images are language-neut
 
 **Public:** name, photo, university, programme and year, previous schools, subject names, games, jam result, LinkedIn, itch.io.
 **Private (kept off the site):** student ID, grades/GPA, the transcript file, date of birth, phone, personal email, address, groupmates' names.
-**Other people:** the site publishes no information or photos of other people. The jam screenshot shows only my own entry and its public rankings, and teammates or groupmates are not named on the site. My groupmate agreed to be named as a tester in this report.
+**Other people:** the site publishes no information or photos of other people. The jam screenshot shows only my own entry and its public rankings, and teammates or groupmates are not named on the site. My groupmates Yerdos Yerentalov and Dauitkhan Seitzhapar agreed to be named as testers in this report.
 **Omitted on purpose:** the transcript PDF, a contact form (it would collect data), analytics, testimonials (none exist, and inventing them would be dishonest).
 
 | Risk | Likelihood | Impact | Mitigation |
