@@ -1,82 +1,88 @@
-# T6. Testing, traceability and security review
+# T6. Testing
 
-## Traceability
+## Traceability (every acceptance criterion → test → result)
 
-| Requirement | User story / AC | Test(s) | Result |
+| AC | Requirement(s) | Test(s) | Result |
 |---|---|---|---|
-| FR-01 Home content | US-03 | TC-02, TC-07, manual M-01 | Pass |
-| FR-02 Language selector on every page | US-01 / AC-01 | TC-04, TC-07, live L-02 | Pass |
-| FR-03 Remember language, `?lang=` | US-01 / AC-02, US-02 / AC-03 | TC-06, live L-02 | Pass |
-| FR-04 `<html lang>`, title, meta | US-01 / AC-01 | TC-04, TC-05, live L-02 | Pass |
-| FR-05 Education | US-03 / AC-04 | TC-02, manual M-01 | Pass |
-| FR-06 Subjects + descriptions, no grades | US-03 / AC-04 | TC-07, TC-14 | Pass |
-| FR-07 Games, links, credits | US-04 / AC-05, AC-06 | TC-10, manual M-03 | Pass |
-| FR-08 Achievement + hobbies | US-04 / AC-06 | TC-10 (evidence image 200), M-03 | Pass |
-| FR-09 Contact + privacy | US-05 / AC-07, AC-08 | TC-10, TC-14, M-04 | Pass |
-| FR-10 Navigation, current page, mobile menu | US-06 / AC-09 | TC-03, TC-09 | Pass |
-| FR-11 404 page | — | TC-13, live L-01 | Pass |
-| NFR-01 Responsive 320–1920 px | US-06 / AC-09 | TC-08, live L-02 (360 px), M-02 | Pass |
-| NFR-02 WCAG 2.1 AA | US-07 / AC-10 | TC-11, TC-12, M-05 | Pass |
-| NFR-03 Performance / weight | — | Page weight 0.6 MB total incl. images | Pass |
-| NFR-04 Privacy | US-05 | TC-14, security review | Pass |
-| NFR-05 Security / HTTPS | — | live L-01, L-03, security review | Pass |
-| NFR-06 Static, relative paths | — | TC-10, live L-01 | Pass |
-| NFR-07 i18n complete, UTF-8, reviewed | US-01 | TC-01, TC-07, owner review | Pass |
-| NFR-08 Browsers | — | Chromium (automated), Chrome desktop (live), manual M-06 | Pass |
+| AC-01 KZ on any page translates all text, `lang="kk"` | FR-02, FR-04 | TC-04, TC-05, TC-07, L-02 | Pass |
+| AC-02 Choice persists across pages and reloads | FR-03 | TC-06, L-02, M-02 | Pass |
+| AC-03 `?lang=ru` opens in Russian | FR-03 | TC-06, L-02 | Pass |
+| AC-04 Education: KBTU, previous schools, subjects with descriptions, no grades | FR-05, FR-06 | TC-02, TC-07, TC-14, M-01 | Pass |
+| AC-05 Game links open itch.io in a new tab | FR-07 | TC-10, M-03 | Pass |
+| AC-06 Jam result and art credits visible | FR-07, FR-08 | TC-10 (evidence image 200), M-03 | Pass |
+| AC-07 LinkedIn and itch.io; no email, phone or address | FR-09, NFR-04 | TC-14, TC-16, M-04 | Pass |
+| AC-08 Privacy statement present | FR-09 | TC-14, M-04 | Pass |
+| AC-09 No horizontal scroll at 360 px; menu button works | FR-10, NFR-01 | TC-08, TC-09, L-02, M-02 | Pass |
+| AC-10 First Tab = skip link; focus visible; all controls reachable | NFR-02 | TC-11, TC-12, M-05 | Pass |
 
-## Automated tests (`tests/site.test.mjs`, Playwright + axe-core, Chromium)
+| Other requirement | Test(s) | Result |
+|---|---|---|
+| FR-01 Home content | TC-02, M-01 | Pass |
+| FR-11 404 page | TC-13, L-01 | Pass |
+| NFR-03 Weight | 0.6 MB total including images | Pass |
+| NFR-05 Security / HTTPS | L-01, L-03, security review | Pass |
+| NFR-06 Static, relative paths | TC-10, L-01 | Pass |
+| NFR-07 i18n complete and reviewed | TC-01, TC-07, owner review | Pass |
+| NFR-08 Browsers | Chromium (auto), Chrome (live), M-06 | Pass |
+| NFR-09 Usability | TC-03, TC-04 (same page after switch), M-02 | Pass |
+| NFR-10 Maintainability | TC-01 key parity, `npm test`, README/AGENTS, refactor `fdfae5d` with 16/16 | Pass |
 
-| ID | Area | Check | v1 (Bolt output) | Final |
+## Automated tests (`tests/site.test.mjs`, Playwright + axe-core)
+
+| ID | Area | Check | v1 (Bolt) | v1.0.0 |
 |---|---|---|---|---|
-| TC-01 | i18n | EN/RU/KK dictionaries have identical, non-empty keys | Pass (115 keys) | Pass (139) |
-| TC-02 | Navigation | All four pages return 200 and have a title | Pass | Pass |
-| TC-03 | Navigation | Nav links work from every page; `aria-current` set | Pass | Pass |
-| TC-04 | Language | Switch on every page updates text, `<html lang>`, `aria-pressed` | Pass | Pass |
+| TC-01 | i18n | EN/RU/KK have identical, non-empty keys | Pass | Pass |
+| TC-02 | Navigation | Four pages return 200 and have a title | Pass | Pass |
+| TC-03 | Navigation | Nav links from every page; `aria-current` | Pass | Pass |
+| TC-04 | Language | Switch on every page: text, `lang`, `aria-pressed` | Pass | Pass |
 | TC-05 | Language | Title and meta description translated | Pass | Pass |
-| TC-06 | Language | Persists across pages; `?lang=ru` works; invalid `?lang` ignored | Pass | Pass |
+| TC-06 | Language | Persists across pages; `?lang=ru`; invalid `?lang` ignored | Pass | Pass |
 | TC-07 | Language | No empty translated element in RU/KK | Pass | Pass |
 | TC-08 | Responsive | No horizontal scroll at 320/360/768/1280 px (EN, KK) | Pass | Pass |
 | TC-09 | Responsive | Mobile menu opens (aria-expanded) and closes with Escape | **Fail** | Pass |
-| TC-10 | Links | Internal links/assets 200; external links `_blank` + `noopener noreferrer` | Pass | Pass |
-| TC-11 | Accessibility | axe-core: 0 WCAG 2.1 A/AA violations (EN, KK) | **Fail** (contrast ×28, label mismatch ×8) | Pass |
-| TC-12 | Accessibility | First Tab is the skip link; every image has alt | Pass | Pass |
-| TC-13 | Errors | Unknown URL → 404 status + custom page with link home | **Fail** (no 404 page) | Pass |
-| TC-14 | Privacy | No site cookies, no third-party requests, no ID/GPA/email/phone | Pass | Pass |
-| TC-15 | Errors | No console errors on any page | **Fail** (missing favicon) | Pass |
+| TC-10 | Links | Internal resources 200; external links `_blank` + `noopener noreferrer` | Pass | Pass |
+| TC-11 | Accessibility | axe-core: 0 WCAG 2.1 A/AA violations | **Fail** (contrast, label mismatch) | Pass |
+| TC-12 | Accessibility | First Tab = skip link; every image has alt | Pass | Pass |
+| TC-13 | Errors | Unknown URL → 404 + custom page with a link home | **Fail** | Pass |
+| TC-14 | Privacy | No site cookies or third-party requests; no ID/GPA/email/phone | Pass | Pass |
+| TC-15 | Errors | No console errors | **Fail** (favicon 404) | Pass |
+| TC-16 | Forms | No form/input elements on any page; contact via links | (added later; passes on v1 too) | Pass |
 
-Plus **html-validate** on all pages: v1 had 4 errors (lower-case doctype); the final version has 0.
+**Result:** 11/15 on Bolt's version → **16/16** on v1.0.0. html-validate: 4 errors → 0. Browser compatibility: Chromium (automated), Chrome desktop (live) and the manual test on another device (M-06).
 
-## Deployed-site tests (https://alexey-romanov.free.nf, in Chrome)
+## Deployed-site tests (https://alexey-romanov.free.nf)
 
 | ID | Check | Result |
 |---|---|---|
-| L-01 | HTTP → HTTPS 301; all 11 resources 200; `/no-such-page.html` → 404 custom page; `/tests/` blocked (404) | Pass |
-| L-02 | 5 pages × 3 languages: `lang`, `aria-pressed`, translated `<title>`, no overflow at 360 px | 15/15 Pass |
-| L-03 | Security headers present: CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy | Pass |
-| L-04 | Visual check: "More about me" arrow spacing | **Fail**, then fixed (commit 66830ac) and re-checked: Pass |
+| L-01 | HTTP → HTTPS 301; all 11 resources 200; `/no-such-page.html` → 404 custom page; `/tests/` blocked | Pass |
+| L-02 | 5 pages × 3 languages: `lang`, `aria-pressed`, translated title, no overflow at 360 px | 15/15 Pass |
+| L-03 | CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy present | Pass |
+| L-04 | "More about me ↓" spacing | Fail → fixed (`66830ac`) → Pass |
 
 ## Manual tests
 
-| ID | Area | Steps | Tester | Result |
-|---|---|---|---|---|
-| M-01 | Content | Compare every fact with the content inventory (C-01…C-12) | Alexey | Pass after removing 3 invented headings |
-| M-02 | Mobile | Open the live site on a phone, use the menu, switch to KZ | Yerektus | see checklist |
-| M-03 | Links | Open the 3 game links, the evidence image and LinkedIn | Yerektus | see checklist |
-| M-04 | Privacy | Read the privacy statement; check that no email or phone is shown | Yerektus | see checklist |
-| M-05 | Keyboard | Use only Tab/Enter/Escape on Home and Contact | Alexey | Pass |
-| M-06 | Browser | Open in a second browser (Firefox/Edge/Safari) | Yerektus | see checklist |
+| ID | Steps | Tester | Result |
+|---|---|---|---|
+| M-01 | Compare every fact on the site with the content inventory | Alexey | Pass, after removing 3 invented headings |
+| M-02 | Phone: open the menu, visit every page, switch KZ → RU | Yerektus | MANUAL_M02 |
+| M-03 | Open the 3 game links, the evidence image, LinkedIn and itch.io | Yerektus | MANUAL_M03 |
+| M-04 | Contact: privacy statement present, no email or phone | Yerektus | MANUAL_M04 |
+| M-05 | Keyboard only (Tab / Enter / Escape) on Home and Contact | Alexey | Pass |
+| M-06 | Second browser / device; `/abc` shows the 404 page | Yerektus | MANUAL_M06 |
 
 ## Security review
 
-| Area | Finding | Action |
-|---|---|---|
-| Attack surface | Static files only: no server code, database, forms or login | none needed |
-| XSS | Translations are written with `textContent`, never `innerHTML`; `?lang` is checked against a whitelist | ok |
-| Transport | HTTPS works; `.htaccess` forces HTTPS (proxy-aware rule, no loop) | added |
-| Headers | CSP `default-src 'self'` (no inline script/style), nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy | added in `.htaccess` |
-| Reverse tabnabbing | All external links use `rel="noopener noreferrer"` | ok |
-| Information leakage | `Options -Indexes`; `tests/`, `docs/`, README/AGENTS blocked if uploaded; they are not uploaded anyway | added |
-| Secrets | No keys or credentials in the repo; FTP password never stored | ok |
-| Personal data | No grades, ID, phone, email or address; photo is my own choice | ok |
-| Third parties | No CDNs, fonts or analytics. The host adds a `__test` anti-bot cookie, disclosed in the privacy statement | statement corrected |
-| Supply chain | No runtime dependencies; Playwright/axe are dev-only and not deployed | ok |
+| Area | Finding / action |
+|---|---|
+| Attack surface | Static files only: no server code, database, forms or login |
+| XSS | Translations use `textContent`; `?lang` is checked against a whitelist |
+| Transport | HTTPS valid; proxy-aware HTTPS redirect in `.htaccess` (tested, no loop) |
+| Headers | CSP `default-src 'self'` sent as an HTTP header (the meta-tag version can't set `frame-ancestors`), plus nosniff, X-Frame-Options, Referrer-Policy and Permissions-Policy |
+| Tabnabbing | Every external link uses `rel="noopener noreferrer"` |
+| Secret handling and leakage | No API keys or tokens exist; FTP password never stored or typed by AI; `Options -Indexes`; `tests/`, `docs/`, README, AGENTS and package files blocked even if uploaded |
+| Privacy | No grades, ID, phone, email or address; the host's `__test` cookie is disclosed |
+| Dependencies | No runtime dependencies; Playwright and axe are dev-only and not deployed |
+| Input validation | The only input is `?lang`, accepted only if it is `en`, `ru` or `kk`; there are no forms (TC-16) |
+| Authentication | Not used: there is no private content, so there is no login and no threat surface |
+| Graceful failure | Without JS the English HTML still reads; storage errors are caught; a missing dictionary is ignored; unknown URLs show the 404 page; missing images keep their alt text |
+| Backup | Source on GitHub (tag `v1.0.0`) + local clone + release ZIP; the site can be re-uploaded in minutes |

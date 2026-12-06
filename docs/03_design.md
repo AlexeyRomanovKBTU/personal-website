@@ -2,6 +2,118 @@
 
 ## Sitemap
 
+![Sitemap: four pages linked through the shared header, 404 page, external links](diagrams/sitemap.png)
+
+## Wireframes
+
+
+
+
+
+**Desktop (≥ 800 px)**
+
+```
++------------------------------------------------------+
+| (AR) Alexey Romanov  Home About Education Projects    |
+|                      Contact           [EN|RU|KZ]     |
++------------------------------------------------------+
+|  EYEBROW                          +----------+       |
+|  Alexey                           |  photo   |       |
+|  Romanov                          |          |       |
+|  Third-year ... student ...       +----------+       |
+|  [View projects]  More about me ↓                    |
+|------------------------------------------------------|
+|  ABOUT / heading     |  paragraph, link ↗            |
+|  FUTURE PLANS card   |  text, link ↗                 |
++------------------------------------------------------+
+| © 2026 Alexey Romanov        Current language: ...   |
++------------------------------------------------------+
+```
+
+
+
+
+
+**Mobile (< 800 px)**
+
+```
++------------------------+
+| (AR) Alexey R.  ☰ Menu |
++------------------------+
+|  EYEBROW               |
+|  Alexey                |
+|  Romanov               |
+|  intro text            |
+|  [ View projects ]     |
+|  More about me ↓       |
+|  +------------------+  |
+|  |      photo       |  |
+|  +------------------+  |
+|  About / Plans stacked |
++------------------------+
+ ☰ opens a panel:
+ Home / About / Education
+ Projects / Contact
+ [EN|RU|KZ]
+```
+
+
+
+
+
+## Use-case diagram (Mermaid)
+
+![Use-case diagram](diagrams/usecase.png)
+
+## Sequence diagram: language switch (Mermaid)
+
+![Sequence diagram: language switch](diagrams/sequence.png)
+
+## Component / class diagram (Mermaid)
+
+![Component diagram](diagrams/component.png)
+
+The Mermaid sources are in `docs/diagrams/*.mmd`.
+
+## Architecture and language switching
+
+- **Architecture.** Four static pages and a 404 page share one stylesheet and two scripts. There is no server code, database or build step; the folder is uploaded to InfinityFree's `htdocs` exactly as it is. `.htaccess` adds the HTTPS redirect, the 404 handler and security headers.
+- **Content.** The English text is written in the HTML too, so pages read without JavaScript. Translatable elements have `data-i18n="key"`; attributes use `data-i18n-attr="alt:key"`.
+- **Switching.** `main.js` picks the language from `?lang=`, then `localStorage`, then `en`. It replaces each keyed element's text from `window.I18N[lang]` with `textContent` (never `innerHTML`) and sets `<html lang>`, `<title>`, the meta description and `aria-pressed`. A click updates the URL with `history.replaceState` and saves the choice, so other pages open in the same language.
+
+## Navigation and storage approach
+
+- **Navigation:** the same header on every page holds the brand link to Home, five links (Home, About, Education, Projects, Contact) and the language group. The current page gets `aria-current="page"`. Below 800 px the links collapse into a ☰ button with `aria-expanded`, which Escape closes. A skip link jumps to `<main>`. Unknown URLs go to the 404 page, which links back home.
+- **Content storage:** all visible text lives in `js/i18n.js`, with the English text also in the HTML; images live in `assets/`. There is no database or server-side storage.
+- **Visitor storage:** a single `localStorage` key (`language`), read and written through a try/catch wrapper.
+- **Source storage and backup:** the GitHub repository (tag `v1.0.0`) is the source of truth, with a local clone and the release ZIP as backups. InfinityFree `htdocs` only holds the deployed copy.
+
+## Reused components and licences
+
+| Component | Where | Licence |
+|---|---|---|
+| Bolt.new output | First version of all code (`1e1f558`), then changed by me | Generated for me; my repo is under MIT |
+| Sprite by 9e0, tileset by IncolGames | Inside the Purr-fect Smoke screenshot | Asset-pack terms on itch.io; credited on the site |
+| System font stack, Unicode arrows | CSS, links | No licence needed |
+| Playwright | Tests (dev only, not deployed) | Apache-2.0 |
+| axe-core / @axe-core/playwright | Accessibility tests (dev only) | MPL-2.0 |
+| html-validate | HTML validation (dev only) | MIT |
+| Mermaid | Rendering the docs diagrams only | MIT |
+
+My own code is MIT-licensed; my personal content is all rights reserved (`LICENSE`).
+
+## Design decisions
+
+**DD-1. One HTML set with a JS dictionary, rather than three copies of every page (`/en`, `/ru`, `/kk`).**
+*For:* one place for each layout change; instant switching on every page; an automated test can prove the three languages have the same 139 keys. *Against:* search engines mainly see English, and RU/KK need JavaScript. *Accepted* because this is a small personal site where maintenance matters more than SEO.
+
+**DD-2. No contact form; LinkedIn and itch.io links instead.**
+*For:* no personal data is collected, there is no spam or backend, it works on free static hosting, and the privacy statement stays true. *Against:* visitors need an account on one of those platforms to message me. *Accepted:* privacy and zero maintenance come first.
+
+## Diagram sources (Mermaid)
+
+### Sitemap
+
 ```mermaid
 graph TD
   H["Home<br/>index.html<br/>intro · photo · about · future plans"]
@@ -18,51 +130,7 @@ graph TD
   C -. external .-> L[("LinkedIn")]
 ```
 
-Every page carries the same header (name, navigation, EN/RU/KZ switch) and footer, so any page is one click from any other and the language can be changed everywhere.
-
-## Wireframes
-
-**Desktop (≥ 768 px)**
-
-```
-+--------------------------------------------------------------+
-| Alexey Romanov     Home  Education  Projects  Contact  EN RU KZ |
-+--------------------------------------------------------------+
-|                                                              |
-|   +--------+   Alexey Romanov                                |
-|   | photo  |   Third-year Computer Systems and Software      |
-|   |        |   student at KBTU and aspiring game developer.  |
-|   +--------+                                                 |
-|                                                              |
-|   About ........................................             |
-|   Future plans .................................             |
-|                                                              |
-+--------------------------------------------------------------+
-| © 2026 Alexey Romanov                                        |
-+--------------------------------------------------------------+
-```
-
-**Mobile (< 768 px)**
-
-```
-+----------------------+
-| Alexey Romanov  [≡]  |
-| EN  RU  KZ           |
-+----------------------+
-|   +------------+     |
-|   |   photo    |     |
-|   +------------+     |
-| Alexey Romanov       |
-| Third-year ...       |
-| About ......         |
-| Future plans ...     |
-+----------------------+
-| © 2026 A. Romanov    |
-+----------------------+
- [≡] opens: Home / Education / Projects / Contact
-```
-
-## Use-case diagram (Mermaid)
+### Use case
 
 ```mermaid
 flowchart LR
@@ -87,7 +155,7 @@ flowchart LR
   UC3 -. "«include»" .-> UC2
 ```
 
-## Sequence diagram: language switch (Mermaid)
+### Sequence: language switch
 
 ```mermaid
 sequenceDiagram
@@ -110,7 +178,7 @@ sequenceDiagram
   M->>S: set("language","ru")
 ```
 
-## Component / class diagram (Mermaid)
+### Component / class
 
 ```mermaid
 classDiagram
@@ -156,25 +224,3 @@ classDiagram
   SafeStorage ..> localStorage
   htaccess ..> HTMLPage : serves
 ```
-
-## Architecture and language switching
-
-- **Architecture:** four static HTML pages that share one stylesheet and two scripts. There is no server code, database or build step, so the folder can be uploaded to InfinityFree's `htdocs` exactly as it is.
-- **Content:** the English text is also written into the HTML, so a page is readable even if JavaScript fails. Every translatable element has `data-i18n="key"`, and attributes use `data-i18n-alt`/`data-i18n-aria`.
-- **Switching:** `main.js` picks the language from `?lang=`, then `localStorage`, then defaults to `en`. It replaces the text of every keyed element from `window.I18N[lang]` and sets `<html lang>`, `<title>` and the meta description. It also marks the active button with `aria-pressed="true"` and saves the choice. Links between pages keep working because the choice is stored.
-
-## Design decisions
-
-**DD-1. One HTML set + JS dictionary vs. three copies of every page (`/en/`, `/ru/`, `/kk/`).**
-Chosen: one set with a JS dictionary.
-- *Pros:* one place per layout change; the switch is instant with no page reload; it matches the required "switch from every page"; it is easy to check that the three languages have the same keys.
-- *Cons:* search engines see the English HTML mostly; it needs JavaScript for RU/KK (English is the no-JS fallback).
-- *Trade-off accepted:* this is a personal site, not an SEO product, and it is far easier to maintain.
-
-**DD-2. No contact form; links to LinkedIn and itch.io instead.**
-- *Pros:* no personal data is collected, there is no spam or backend, it works on free static hosting, and the privacy statement stays simple and true.
-- *Cons:* a visitor needs a LinkedIn or itch.io account to message me.
-- *Trade-off accepted:* privacy and zero maintenance matter more than convenience for this audience.
-
-**DD-3 (minor). Plain HTML/CSS/JS instead of React/Vite (Bolt's default).**
-It needs no build step, the files are small, and it uploads directly to InfinityFree. The cost is some repeated header and footer markup across four pages.
