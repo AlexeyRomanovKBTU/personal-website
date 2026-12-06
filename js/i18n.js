@@ -1,0 +1,461 @@
+window.I18N = {
+  en: {
+    siteName: "Alexey Romanov",
+    skipToContent: "Skip to content",
+    menu: "Menu",
+    menuOpen: "Open navigation menu",
+    menuClose: "Close navigation menu",
+    primaryNavigation: "Primary navigation",
+    languageSelector: "Language selector",
+    footerCopyright: "© 2026 Alexey Romanov",
+    footerLanguage: "Current language: English",
+    meta: {
+      homeTitle: "Alexey Romanov — Home",
+      homeDescription: "Alexey Romanov — Computer Systems and Software student and aspiring game developer.",
+      educationTitle: "Alexey Romanov — Education",
+      educationDescription: "Alexey Romanov's education and completed subjects.",
+      projectsTitle: "Alexey Romanov — Projects",
+      projectsDescription: "Games, achievements, and hobbies by Alexey Romanov.",
+      contactTitle: "Alexey Romanov — Contact",
+      contactDescription: "Contact links and privacy statement for Alexey Romanov."
+    },
+    nav: {
+      home: "Home",
+      about: "About",
+      education: "Education",
+      projects: "Projects",
+      contact: "Contact"
+    },
+    images: {
+      portraitAlt: "Portrait of Alexey Romanov",
+      purrfectAlt: "Purr-fect Smoke game screenshot",
+      jamAlt: "Jame Gam 38 results showing Purr-fect Smoke rankings"
+    },
+    home: {
+      eyebrow: "Computer systems & software / Almaty",
+      intro: "Third-year Computer Systems and Software student at KBTU and aspiring game developer.",
+      viewProjects: "View projects",
+      moreAbout: "More about me ↓",
+      aboutLabel: "About",
+      aboutTitle: "Building small worlds, one game at a time.",
+      aboutText: "I study at Kazakh-British Technical University in Almaty and spend my free time making small games in Unity and taking part in game jams.",
+      educationLink: "Read about my education ↗",
+      plansLabel: "Future plans",
+      plansTitle: "Making games with a point of view.",
+      plansText: "After graduating, I want to build a career as a game developer.",
+      projectsLink: "See what I have built ↗"
+    },
+    education: {
+      eyebrow: "Education",
+      title: "Learning the systems behind the play.",
+      intro: "A growing foundation in software, systems, and game development.",
+      listTitle: "Education history",
+      kbtu: {
+        period: "2024 – present",
+        name: "Kazakh-British Technical University (KBTU)",
+        school: "School of Information Technology and Engineering",
+        program: "6B06102 Computer Systems and Software · 3rd year"
+      },
+      humber: {
+        name: "Humber College, Toronto",
+        detail: "Previous studies"
+      },
+      gymnasium: {
+        name: "Gymnasium No. 56, Almaty",
+        detail: "High school"
+      },
+      subjectsLabel: "Coursework",
+      subjectsTitle: "Completed subjects",
+      subjectsIntro: "Courses completed so far, grouped by area.",
+      currentLabel: "Currently studying",
+      currentSubjects: "Computer Architecture, Differential Equations, Foundations of Electrical Engineering I, Philosophy, Software Engineering, Unreal Game Engine I"
+    },
+    subjects: {
+      mathematics: {
+        title: "Mathematics and physics",
+        description: "Mathematical and scientific foundations.",
+        calculus1: "Calculus 1",
+        calculus2: "Calculus 2",
+        linearAlgebra: "Linear Algebra for Engineers",
+        discrete: "Discrete Structures",
+        statistics: "Statistics",
+        physics: "Physics I"
+      },
+      programming: {
+        title: "Programming and systems",
+        description: "Core software and systems practice.",
+        principles1: "Programming Principles I",
+        principles2: "Programming Principles II",
+        algorithms: "Algorithms and Data Structures",
+        databases: "Databases",
+        oop: "Object-Oriented Programming and Design",
+        operatingSystems: "Operating Systems and System Programming",
+        web: "Web Development",
+        ict: "Information and Communication Technologies"
+      },
+      game: {
+        title: "Game development",
+        description: "Hands-on work with a game engine.",
+        unity: "Unity Game Engine II"
+      },
+      humanities: {
+        title: "Languages and humanities",
+        description: "Communication, context, and wellbeing.",
+        english: "English (B1)",
+        kazakh1: "General Kazakh Language 1 (A1)",
+        kazakh2: "General Kazakh Language 2 (A2)",
+        history: "History of Kazakhstan",
+        socioPolitical: "Socio-political module",
+        pe: "Physical Education"
+      }
+    },
+    projects: {
+      eyebrow: "Projects",
+      title: "Small games, made to be played.",
+      intro: "Published on itch.io as CrimusDev.",
+      gamesTitle: "Games",
+      viewOnItch: "View on itch.io ↗",
+      purrfect: {
+        meta: "Game jam puzzle game",
+        title: "Purr-fect Smoke",
+        description: "A cat explores a dungeon together with a smoke copy of itself and can swap places with it.",
+        credit: "Third-party art: character sprite by 9e0 (Cute Legends Cat Heroes), tileset by IncolGames."
+      },
+      salmon: {
+        meta: "Unity platformer",
+        title: "Salmon's Leg Day",
+        description: "A Unity platformer about a salmon that has legs."
+      },
+      tv: {
+        meta: "Unity survival prototype",
+        title: "TV Terror",
+        description: "A survival prototype set inside a TV screen with a spreading void."
+      },
+      achievementLabel: "Achievement",
+      achievementTitle: "A jam result worth remembering.",
+      achievementText: "3rd place overall (and #2 for Fun Factor) in Jame Gam #38 with Purr-fect Smoke.",
+      evidence: "View evidence",
+      hobbiesLabel: "Outside the projects",
+      hobbiesTitle: "Hobbies",
+      hobbiesText: "Video game development and game jams."
+    },
+    contact: {
+      eyebrow: "Contact",
+      title: "Find me around the web.",
+      intro: "The best places to see what I am making and learning.",
+      linksLabel: "Links",
+      linksTitle: "Say hello through a public profile.",
+      linkedin: "LinkedIn",
+      itch: "itch.io",
+      privacyLabel: "Privacy",
+      privacyTitle: "A deliberately simple site.",
+      privacyText: "This site has no forms, cookies, trackers, or analytics and collects no personal data. The only thing stored is your language choice in your own browser using localStorage. External links lead to LinkedIn and itch.io, which have their own privacy policies."
+    }
+  },
+  ru: {
+    siteName: "Алексей Романов",
+    skipToContent: "Перейти к содержимому",
+    menu: "Меню",
+    menuOpen: "Открыть меню навигации",
+    menuClose: "Закрыть меню навигации",
+    primaryNavigation: "Основная навигация",
+    languageSelector: "Выбор языка",
+    footerCopyright: "© 2026 Алексей Романов",
+    footerLanguage: "Текущий язык: русский",
+    meta: {
+      homeTitle: "Алексей Романов — Главная",
+      homeDescription: "Алексей Романов — студент третьего курса компьютерных систем и программного обеспечения, начинающий разработчик игр.",
+      educationTitle: "Алексей Романов — Образование",
+      educationDescription: "Образование и изученные предметы Алексея Романова.",
+      projectsTitle: "Алексей Романов — Проекты",
+      projectsDescription: "Игры, достижения и увлечения Алексея Романова.",
+      contactTitle: "Алексей Романов — Контакты",
+      contactDescription: "Контактные ссылки и заявление о конфиденциальности Алексея Романова."
+    },
+    nav: {
+      home: "Главная",
+      about: "Обо мне",
+      education: "Образование",
+      projects: "Проекты",
+      contact: "Контакты"
+    },
+    images: {
+      portraitAlt: "Портрет Алексея Романова",
+      purrfectAlt: "Скриншот игры Purr-fect Smoke",
+      jamAlt: "Результаты Jame Gam 38 с местами Purr-fect Smoke"
+    },
+    home: {
+      eyebrow: "Компьютерные системы и ПО / Алматы",
+      intro: "Студент третьего курса компьютерных систем и программного обеспечения в KBTU и начинающий разработчик игр.",
+      viewProjects: "Посмотреть проекты",
+      moreAbout: "Узнать обо мне больше ↓",
+      aboutLabel: "Обо мне",
+      aboutTitle: "Создаю маленькие миры — по одной игре за раз.",
+      aboutText: "Я учусь в Казахстанско-Британском техническом университете в Алматы, а в свободное время создаю небольшие игры на Unity и участвую в геймджемах.",
+      educationLink: "Об образовании ↗",
+      plansLabel: "Планы",
+      plansTitle: "Создавать игры со своим взглядом.",
+      plansText: "После выпуска я хочу построить карьеру разработчика игр.",
+      projectsLink: "Посмотреть мои работы ↗"
+    },
+    education: {
+      eyebrow: "Образование",
+      title: "Изучаю системы, которые стоят за игрой.",
+      intro: "Основа знаний в области программного обеспечения, систем и разработки игр.",
+      listTitle: "История образования",
+      kbtu: {
+        period: "2024 — настоящее время",
+        name: "Казахстанско-Британский технический университет (KBTU)",
+        school: "Школа информационных технологий и инженерии",
+        program: "6B06102 Компьютерные системы и программное обеспечение · 3 курс"
+      },
+      humber: {
+        name: "Humber College, Торонто",
+        detail: "Предыдущее обучение"
+      },
+      gymnasium: {
+        name: "Гимназия № 56, Алматы",
+        detail: "Средняя школа"
+      },
+      subjectsLabel: "Учебные предметы",
+      subjectsTitle: "Изученные предметы",
+      subjectsIntro: "Изученные на данный момент курсы, сгруппированные по направлениям.",
+      currentLabel: "Изучаю сейчас",
+      currentSubjects: "Архитектура компьютера, Дифференциальные уравнения, Основы электротехники I, Философия, Программная инженерия, Unreal Game Engine I"
+    },
+    subjects: {
+      mathematics: {
+        title: "Математика и физика",
+        description: "Математическая и естественно-научная база.",
+        calculus1: "Математический анализ 1",
+        calculus2: "Математический анализ 2",
+        linearAlgebra: "Линейная алгебра для инженеров",
+        discrete: "Дискретные структуры",
+        statistics: "Статистика",
+        physics: "Физика I"
+      },
+      programming: {
+        title: "Программирование и системы",
+        description: "Основы разработки программного обеспечения и систем.",
+        principles1: "Принципы программирования I",
+        principles2: "Принципы программирования II",
+        algorithms: "Алгоритмы и структуры данных",
+        databases: "Базы данных",
+        oop: "Объектно-ориентированное программирование и проектирование",
+        operatingSystems: "Операционные системы и системное программирование",
+        web: "Веб-разработка",
+        ict: "Информационно-коммуникационные технологии"
+      },
+      game: {
+        title: "Разработка игр",
+        description: "Практическая работа с игровым движком.",
+        unity: "Игровой движок Unity II"
+      },
+      humanities: {
+        title: "Языки и гуманитарные дисциплины",
+        description: "Коммуникация, контекст и физическое развитие.",
+        english: "Английский язык (B1)",
+        kazakh1: "Общий казахский язык 1 (A1)",
+        kazakh2: "Общий казахский язык 2 (A2)",
+        history: "История Казахстана",
+        socioPolitical: "Социально-политический модуль",
+        pe: "Физическая культура"
+      }
+    },
+    projects: {
+      eyebrow: "Проекты",
+      title: "Небольшие игры, в которые можно играть.",
+      intro: "Опубликованы на itch.io под именем CrimusDev.",
+      gamesTitle: "Игры",
+      viewOnItch: "Открыть на itch.io ↗",
+      purrfect: {
+        meta: "Геймджемная головоломка",
+        title: "Purr-fect Smoke",
+        description: "Кошка исследует подземелье вместе с дымовой копией себя и может меняться с ней местами.",
+        credit: "Сторонние материалы: спрайт персонажа — 9e0 (Cute Legends Cat Heroes), набор тайлов — IncolGames."
+      },
+      salmon: {
+        meta: "Платформер на Unity",
+        title: "Salmon's Leg Day",
+        description: "Платформер на Unity о лососе, у которого есть ноги."
+      },
+      tv: {
+        meta: "Прототип выживания на Unity",
+        title: "TV Terror",
+        description: "Прототип игры на выживание внутри экрана телевизора с распространяющейся пустотой."
+      },
+      achievementLabel: "Достижение",
+      achievementTitle: "Результат джема, которым хочется поделиться.",
+      achievementText: "3-е место в общем зачёте (и 2-е место за Fun Factor) на Jame Gam #38 с Purr-fect Smoke.",
+      evidence: "Посмотреть подтверждение",
+      hobbiesLabel: "Вне проектов",
+      hobbiesTitle: "Увлечения",
+      hobbiesText: "Разработка видеоигр и геймджемы."
+    },
+    contact: {
+      eyebrow: "Контакты",
+      title: "Найдите меня в интернете.",
+      intro: "Здесь можно посмотреть, что я создаю и чему учусь.",
+      linksLabel: "Ссылки",
+      linksTitle: "Связаться через открытый профиль.",
+      linkedin: "LinkedIn",
+      itch: "itch.io",
+      privacyLabel: "Конфиденциальность",
+      privacyTitle: "Преднамеренно простой сайт.",
+      privacyText: "На сайте нет форм, файлов cookie, трекеров и аналитики, и он не собирает персональные данные. Единственное, что сохраняется, — выбранный вами язык в вашем браузере с помощью localStorage. Внешние ссылки ведут на LinkedIn и itch.io, у которых есть собственные политики конфиденциальности."
+    }
+  },
+  kk: {
+    siteName: "Алексей Романов",
+    skipToContent: "Мазмұнға өту",
+    menu: "Мәзір",
+    menuOpen: "Навигация мәзірін ашу",
+    menuClose: "Навигация мәзірін жабу",
+    primaryNavigation: "Негізгі навигация",
+    languageSelector: "Тілді таңдау",
+    footerCopyright: "© 2026 Алексей Романов",
+    footerLanguage: "Ағымдағы тіл: қазақша",
+    meta: {
+      homeTitle: "Алексей Романов — Басты бет",
+      homeDescription: "Алексей Романов — компьютерлік жүйелер және бағдарламалық жасақтама мамандығының үшінші курс студенті, ойын әзірлеушісі болуға ұмтылуда.",
+      educationTitle: "Алексей Романов — Білім",
+      educationDescription: "Алексей Романовтың білімі және аяқталған пәндері.",
+      projectsTitle: "Алексей Романов — Жобалар",
+      projectsDescription: "Алексей Романовтың ойындары, жетістіктері және қызығушылықтары.",
+      contactTitle: "Алексей Романов — Байланыс",
+      contactDescription: "Алексей Романовтың байланыс сілтемелері және құпиялылық мәлімдемесі."
+    },
+    nav: {
+      home: "Басты бет",
+      about: "Мен туралы",
+      education: "Білім",
+      projects: "Жобалар",
+      contact: "Байланыс"
+    },
+    images: {
+      portraitAlt: "Алексей Романовтың портреті",
+      purrfectAlt: "Purr-fect Smoke ойынының скриншоты",
+      jamAlt: "Purr-fect Smoke нәтижелері көрсетілген Jame Gam 38 беті"
+    },
+    home: {
+      eyebrow: "Компьютерлік жүйелер және БЖ / Алматы",
+      intro: "KBTU-да компьютерлік жүйелер және бағдарламалық жасақтама мамандығының үшінші курс студентімін, ойын әзірлеушісі болуға ұмтылып жүрмін.",
+      viewProjects: "Жобаларды көру",
+      moreAbout: "Өзім туралы толығырақ ↓",
+      aboutLabel: "Мен туралы",
+      aboutTitle: "Әр жолы бір ойыннан шағын әлемдер жасаймын.",
+      aboutText: "Мен Алматыдағы Қазақстан-Британ техникалық университетінде оқимын. Бос уақытымда Unity-де шағын ойындар жасап, геймджемдерге қатысамын.",
+      educationLink: "Білімім туралы оқу ↗",
+      plansLabel: "Болашақ жоспарлар",
+      plansTitle: "Өзіндік көзқарасы бар ойындар жасау.",
+      plansText: "Оқуды аяқтағаннан кейін ойын әзірлеушісі ретінде мансап құрғым келеді.",
+      projectsLink: "Жасағандарымды көру ↗"
+    },
+    education: {
+      eyebrow: "Білім",
+      title: "Ойынның артындағы жүйелерді үйрену.",
+      intro: "Бағдарламалық жасақтама, жүйелер және ойын әзірлеу салаларындағы қалыптасып келе жатқан білім негізі.",
+      listTitle: "Білім тарихы",
+      kbtu: {
+        period: "2024 — қазіргі уақытқа дейін",
+        name: "Қазақстан-Британ техникалық университеті (KBTU)",
+        school: "Ақпараттық технологиялар және инженерия мектебі",
+        program: "6B06102 Компьютерлік жүйелер және бағдарламалық жасақтама · 3 курс"
+      },
+      humber: {
+        name: "Humber College, Торонто",
+        detail: "Алдыңғы оқу"
+      },
+      gymnasium: {
+        name: "№ 56 гимназия, Алматы",
+        detail: "Орта мектеп"
+      },
+      subjectsLabel: "Пәндер",
+      subjectsTitle: "Аяқталған пәндер",
+      subjectsIntro: "Осы уақытқа дейін аяқталған курстар бағыттар бойынша топтастырылды.",
+      currentLabel: "Қазір оқып жатырмын",
+      currentSubjects: "Компьютер архитектурасы, Дифференциалдық теңдеулер, Электротехника негіздері I, Философия, Бағдарламалық инженерия, Unreal Game Engine I"
+    },
+    subjects: {
+      mathematics: {
+        title: "Математика және физика",
+        description: "Математикалық және жаратылыстану негіздері.",
+        calculus1: "Математикалық талдау 1",
+        calculus2: "Математикалық талдау 2",
+        linearAlgebra: "Инженерлерге арналған сызықтық алгебра",
+        discrete: "Дискретті құрылымдар",
+        statistics: "Статистика",
+        physics: "Физика I"
+      },
+      programming: {
+        title: "Бағдарламалау және жүйелер",
+        description: "Бағдарламалық жасақтама мен жүйелердің негізгі тәжірибесі.",
+        principles1: "Бағдарламалау қағидалары I",
+        principles2: "Бағдарламалау қағидалары II",
+        algorithms: "Алгоритмдер және деректер құрылымдары",
+        databases: "Деректер қоры",
+        oop: "Объектіге бағытталған бағдарламалау және жобалау",
+        operatingSystems: "Операциялық жүйелер және жүйелік бағдарламалау",
+        web: "Веб-әзірлеу",
+        ict: "Ақпараттық-коммуникациялық технологиялар"
+      },
+      game: {
+        title: "Ойын әзірлеу",
+        description: "Ойын қозғалтқышымен тәжірибелік жұмыс.",
+        unity: "Unity ойын қозғалтқышы II"
+      },
+      humanities: {
+        title: "Тілдер және гуманитарлық пәндер",
+        description: "Қарым-қатынас, контекст және денсаулық.",
+        english: "Ағылшын тілі (B1)",
+        kazakh1: "Жалпы қазақ тілі 1 (A1)",
+        kazakh2: "Жалпы қазақ тілі 2 (A2)",
+        history: "Қазақстан тарихы",
+        socioPolitical: "Әлеуметтік-саяси модуль",
+        pe: "Дене шынықтыру"
+      }
+    },
+    projects: {
+      eyebrow: "Жобалар",
+      title: "Ойналуға арналған шағын ойындар.",
+      intro: "CrimusDev атауымен itch.io сайтында жарияланған.",
+      gamesTitle: "Ойындар",
+      viewOnItch: "itch.io сайтында көру ↗",
+      purrfect: {
+        meta: "Геймджемге арналған басқатырғыш ойын",
+        title: "Purr-fect Smoke",
+        description: "Мысық зынданды өзінің түтін көшірмесімен бірге зерттеп, онымен орын ауыстыра алады.",
+        credit: "Үшінші тарап материалдары: кейіпкер спрайты — 9e0 (Cute Legends Cat Heroes), тайлдар жиынтығы — IncolGames."
+      },
+      salmon: {
+        meta: "Unity платформері",
+        title: "Salmon's Leg Day",
+        description: "Аяқтары бар албырт туралы Unity платформері."
+      },
+      tv: {
+        meta: "Unity-дегі тірі қалу прототипі",
+        title: "TV Terror",
+        description: "Жайылып келе жатқан бос кеңістігі бар теледидар экранының ішіндегі тірі қалу прототипі."
+      },
+      achievementLabel: "Жетістік",
+      achievementTitle: "Есте қалатын джем нәтижесі.",
+      achievementText: "Purr-fect Smoke ойынымен Jame Gam #38 байқауында жалпы есепте 3-орын (Fun Factor бойынша #2).",
+      evidence: "Дәлелді көру",
+      hobbiesLabel: "Жобалардан тыс",
+      hobbiesTitle: "Қызығушылықтар",
+      hobbiesText: "Бейнеойын әзірлеу және геймджемдер."
+    },
+    contact: {
+      eyebrow: "Байланыс",
+      title: "Мені интернеттен табыңыз.",
+      intro: "Менің не жасап, не үйреніп жүргенімді көруге болатын негізгі орындар.",
+      linksLabel: "Сілтемелер",
+      linksTitle: "Ашық профиль арқылы сәлемдесіңіз.",
+      linkedin: "LinkedIn",
+      itch: "itch.io",
+      privacyLabel: "Құпиялылық",
+      privacyTitle: "Әдейі қарапайым сайт.",
+      privacyText: "Бұл сайтта формалар, cookie файлдары, трекерлер немесе аналитика жоқ және жеке деректер жиналмайды. Тек өз браузеріңіздегі localStorage арқылы тіл таңдауыңыз сақталады. Сыртқы сілтемелер LinkedIn және itch.io сайттарына апарады, олардың жеке құпиялылық саясаттары бар."
+    }
+  }
+};
