@@ -1,0 +1,20 @@
+flowchart LR
+  V(["👤 Visitor"])
+  O(["👤 Site owner"])
+  subgraph S["Personal website"]
+    UC1(("Read pages"))
+    UC2(("Switch language"))
+    UC3(("Open shared ?lang link"))
+    UC4(("Open game on itch.io"))
+    UC5(("Contact via LinkedIn"))
+    UC6(("Read privacy statement"))
+    UC7(("Update content and deploy"))
+  end
+  V --- UC1
+  V --- UC2
+  V --- UC3
+  V --- UC4
+  V --- UC5
+  V --- UC6
+  O --- UC7
+  UC3 -. "«include»" .-> UC2

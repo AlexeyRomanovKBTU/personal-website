@@ -1,0 +1,42 @@
+classDiagram
+  direction LR
+  class HTMLPage {
+    <<index / education / projects / contact / 404>>
+    data-page
+    data-i18n elements
+    EN/RU/KZ buttons
+  }
+  class main_js {
+    initialize()
+    getInitialLanguage()
+    getLanguageFromSearch(search)
+    renderLanguage(lang)
+    selectLanguage(lang)
+    setupNavigation()
+  }
+  class i18n_js {
+    window.I18N
+    en
+    ru
+    kk
+  }
+  class style_css {
+    tokens, layout
+    responsive, reduced motion
+  }
+  class SafeStorage {
+    get(key)
+    set(key, value)
+  }
+  class htaccess {
+    HTTPS redirect
+    ErrorDocument 404
+    security headers
+  }
+  HTMLPage ..> style_css : link
+  HTMLPage ..> i18n_js : script
+  HTMLPage ..> main_js : script
+  main_js --> i18n_js : reads
+  main_js --> SafeStorage : uses
+  SafeStorage ..> localStorage
+  htaccess ..> HTMLPage : serves

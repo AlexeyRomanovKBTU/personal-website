@@ -4,18 +4,18 @@
 
 ```mermaid
 graph TD
-  H[Home<br/>index.html<br/>intro · photo · about · future plans]
-  E[Education<br/>education.html<br/>KBTU · previous schools · subjects]
-  P[Projects<br/>projects.html<br/>games · achievement · hobbies]
-  C[Contact<br/>contact.html<br/>LinkedIn · itch.io · privacy]
-  N[404.html]
+  H["Home<br/>index.html<br/>intro · photo · about · future plans"]
+  E["Education<br/>education.html<br/>KBTU · previous schools · subjects"]
+  P["Projects<br/>projects.html<br/>games · achievement · hobbies"]
+  C["Contact<br/>contact.html<br/>LinkedIn · itch.io · privacy"]
+  N["404.html<br/>any unknown URL"]
   H --- E
   H --- P
   H --- C
   E --- P
   P --- C
-  P -. external .-> I[(itch.io)]
-  C -. external .-> L[(LinkedIn)]
+  P -. external .-> I[("itch.io")]
+  C -. external .-> L[("LinkedIn")]
 ```
 
 Every page carries the same header (name, navigation, EN/RU/KZ switch) and footer, so any page is one click from any other and the language can be changed everywhere.
@@ -62,31 +62,29 @@ Every page carries the same header (name, navigation, EN/RU/KZ switch) and foote
  [≡] opens: Home / Education / Projects / Contact
 ```
 
-## Use-case diagram (PlantUML)
+## Use-case diagram (Mermaid)
 
-```plantuml
-@startuml
-left to right direction
-actor Visitor
-actor "Site owner" as Owner
-rectangle "Personal website" {
-  usecase "Read pages" as UC1
-  usecase "Switch language" as UC2
-  usecase "Open shared ?lang link" as UC3
-  usecase "Open game on itch.io" as UC4
-  usecase "Contact via LinkedIn" as UC5
-  usecase "Read privacy statement" as UC6
-  usecase "Update content and deploy" as UC7
-}
-Visitor --> UC1
-Visitor --> UC2
-Visitor --> UC3
-Visitor --> UC4
-Visitor --> UC5
-Visitor --> UC6
-Owner --> UC7
-UC3 ..> UC2 : <<include>>
-@enduml
+```mermaid
+flowchart LR
+  V(["👤 Visitor"])
+  O(["👤 Site owner"])
+  subgraph S["Personal website"]
+    UC1(("Read pages"))
+    UC2(("Switch language"))
+    UC3(("Open shared ?lang link"))
+    UC4(("Open game on itch.io"))
+    UC5(("Contact via LinkedIn"))
+    UC6(("Read privacy statement"))
+    UC7(("Update content and deploy"))
+  end
+  V --- UC1
+  V --- UC2
+  V --- UC3
+  V --- UC4
+  V --- UC5
+  V --- UC6
+  O --- UC7
+  UC3 -. "«include»" .-> UC2
 ```
 
 ## Sequence diagram: language switch (Mermaid)
@@ -99,45 +97,64 @@ sequenceDiagram
   participant D as i18n.js (window.I18N)
   participant S as localStorage
   V->>B: open page (optional ?lang=kk)
-  B->>M: DOMContentLoaded
-  M->>M: lang = ?lang || S.lang || "en"
+  B->>M: script runs (initialize)
+  M->>S: get("language") (safe, try/catch)
+  M->>M: lang = ?lang || saved || "en"
   M->>D: I18N[lang]
-  M->>B: set textContent of every [data-i18n], alt, title, meta, html lang
+  M->>B: textContent of [data-i18n], alt, title, meta, html lang
   V->>B: click "RU"
-  B->>M: click handler
-  M->>S: setItem("lang","ru")
+  B->>M: selectLanguage("ru")
+  M->>B: history.replaceState(?lang=ru)
   M->>D: I18N.ru
-  M->>B: re-render texts, aria-pressed on RU
+  M->>B: re-render, aria-pressed on RU
+  M->>S: set("language","ru")
 ```
 
-## Component diagram (PlantUML)
+## Component / class diagram (Mermaid)
 
-```plantuml
-@startuml
-package "Static site (InfinityFree)" {
-  [index.html] as IDX
-  [education.html] as EDU
-  [projects.html] as PRJ
-  [contact.html] as CON
-  [404.html] as NF
-  [css/style.css] as CSS
-  [js/i18n.js\nwindow.I18N {en,ru,kk}] as I18N
-  [js/main.js\napplyLang(), nav toggle, reveal] as MAIN
-  folder assets
-  [.htaccess\nHTTPS redirect, headers, 404] as HT
-}
-IDX ..> CSS
-IDX ..> I18N
-IDX ..> MAIN
-EDU ..> MAIN
-PRJ ..> MAIN
-CON ..> MAIN
-MAIN ..> I18N : reads
-MAIN ..> [localStorage] : lang
-PRJ ..> assets
-IDX ..> assets
-HT ..> NF
-@enduml
+```mermaid
+classDiagram
+  direction LR
+  class HTMLPage {
+    <<index / education / projects / contact / 404>>
+    data-page
+    data-i18n elements
+    EN/RU/KZ buttons
+  }
+  class main_js {
+    initialize()
+    getInitialLanguage()
+    getLanguageFromSearch(search)
+    renderLanguage(lang)
+    selectLanguage(lang)
+    setupNavigation()
+  }
+  class i18n_js {
+    window.I18N
+    en
+    ru
+    kk
+  }
+  class style_css {
+    tokens, layout
+    responsive, reduced motion
+  }
+  class SafeStorage {
+    get(key)
+    set(key, value)
+  }
+  class htaccess {
+    HTTPS redirect
+    ErrorDocument 404
+    security headers
+  }
+  HTMLPage ..> style_css : link
+  HTMLPage ..> i18n_js : script
+  HTMLPage ..> main_js : script
+  main_js --> i18n_js : reads
+  main_js --> SafeStorage : uses
+  SafeStorage ..> localStorage
+  htaccess ..> HTMLPage : serves
 ```
 
 ## Architecture and language switching

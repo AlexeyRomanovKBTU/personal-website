@@ -1,0 +1,13 @@
+graph TD
+  H["Home<br/>index.html<br/>intro · photo · about · future plans"]
+  E["Education<br/>education.html<br/>KBTU · previous schools · subjects"]
+  P["Projects<br/>projects.html<br/>games · achievement · hobbies"]
+  C["Contact<br/>contact.html<br/>LinkedIn · itch.io · privacy"]
+  N["404.html<br/>any unknown URL"]
+  H --- E
+  H --- P
+  H --- C
+  E --- P
+  P --- C
+  P -. external .-> I[("itch.io")]
+  C -. external .-> L[("LinkedIn")]

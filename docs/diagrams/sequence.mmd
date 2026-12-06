@@ -1,0 +1,18 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (page)
+  participant M as main.js
+  participant D as i18n.js (window.I18N)
+  participant S as localStorage
+  V->>B: open page (optional ?lang=kk)
+  B->>M: script runs (initialize)
+  M->>S: get("language") (safe, try/catch)
+  M->>M: lang = ?lang || saved || "en"
+  M->>D: I18N[lang]
+  M->>B: textContent of [data-i18n], alt, title, meta, html lang
+  V->>B: click "RU"
+  B->>M: selectLanguage("ru")
+  M->>B: history.replaceState(?lang=ru)
+  M->>D: I18N.ru
+  M->>B: re-render, aria-pressed on RU
+  M->>S: set("language","ru")
